@@ -4,7 +4,7 @@ import type { StaleIntentionResult } from '../../metrics/staleIntention';
 import type { StaleProfileResult } from '../../metrics/staleProfile';
 import type { StartersResult } from '../../metrics/starters';
 import type { TravelResult } from '../../metrics/travel';
-import { int, num } from '../../report/format';
+import { int, num } from '../format';
 import { dayLabel } from '../dates';
 import { bank } from '../engine';
 

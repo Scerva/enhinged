@@ -4,7 +4,7 @@ import type { DoubleTextResult } from '../../metrics/doubleText';
 import type { LastWordResult } from '../../metrics/lastWord';
 import type { NumberMomentResult } from '../../metrics/numberMoment';
 import type { ReplySpeedResult } from '../../metrics/replySpeed';
-import { int, num, pct } from '../../report/format';
+import { int, num, pct } from '../format';
 import { bank } from '../engine';
 
 /** "4 min", "2.5 hours", "1.5 days". */

@@ -5,7 +5,7 @@ import type { RosesResult } from '../../metrics/roses';
 import type { StockOpenerResult } from '../../metrics/stockOpener';
 import type { TimingResult } from '../../metrics/timing';
 import type { WhoOpensResult } from '../../metrics/whoOpens';
-import { int, num, oneIn, pct } from '../../report/format';
+import { int, num, oneIn, pct } from '../format';
 import { bank } from '../engine';
 
 export const openers = bank<OpenersResult>({

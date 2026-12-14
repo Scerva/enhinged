@@ -1,19 +1,19 @@
 import type { Results } from '../metrics';
 import { readout, seedOf } from '../taglines';
+import { Section } from './parts';
 
 /** Combination lines: only rendered when at least one rule fires. */
 export function Standouts({ results, asOf }: { results: Results; asOf: Date }) {
   const { combos } = readout(results, seedOf(asOf, results));
   if (!combos.length) return null;
   return (
-    <section className="section" aria-labelledby="standout-h">
-      <h2 id="standout-h">What stands out</h2>
+    <Section id="standout" title="What stands out">
       <ul className="combos">
         {combos.map((c) => (
           <li key={c.id}>{c.text}</li>
         ))}
       </ul>
-    </section>
+    </Section>
   );
 }
 
@@ -21,8 +21,7 @@ export function Standouts({ results, asOf }: { results: Results; asOf: Date }) {
 export function Readout({ results, asOf }: { results: Results; asOf: Date }) {
   const { rows } = readout(results, seedOf(asOf, results));
   return (
-    <section className="section" aria-labelledby="readout-h">
-      <h2 id="readout-h">Every metric</h2>
+    <Section id="readout" title="Every metric">
       <dl className="readout">
         {rows.map((row) => (
           <div key={row.id} className="readout-row">
@@ -34,6 +33,6 @@ export function Readout({ results, asOf }: { results: Results; asOf: Date }) {
           </div>
         ))}
       </dl>
-    </section>
+    </Section>
   );
 }

@@ -1,29 +1,35 @@
-import { runMetrics } from '../metrics';
+import { runMetrics, type Results } from '../metrics';
 import { buildModel } from '../model/buildModel';
+import type { Model } from '../model/types';
 import { ExportError, loadExport, type ExportErrorCode } from '../parse/loadExport';
 
-import type { Report } from '../report/ReportPage';
-export type { Report };
+export type Stage = 'opening' | 'reading' | 'crunching';
 
-export type WorkerIn = { file: Blob };
+/** Messages the analysis worker posts back. Everything here survives structured clone. */
 export type WorkerOut =
+  | { type: 'stage'; stage: Stage }
   | { type: 'progress'; done: number; total: number }
-  | { type: 'done'; report: Report }
-  | { type: 'error'; code: ExportErrorCode | 'unknown'; missing: string[]; message: string };
+  | { type: 'done'; model: Model; results: Results }
+  | { type: 'error'; code: ExportErrorCode | 'unknown'; missing: string[]; detail?: string };
 
-export async function analyze(file: Blob, onProgress?: (done: number, total: number) => void): Promise<Report> {
-  const raw = await loadExport(file, onProgress);
-  const model = buildModel(raw);
-  return {
-    results: runMetrics(model),
-    tz: model.tz,
-    asOf: model.asOf,
-    firstEvent: model.firstEvent,
-    firstName: model.user.firstName,
-  };
-}
-
-export function toError(e: unknown): Extract<WorkerOut, { type: 'error' }> {
-  if (e instanceof ExportError) return { type: 'error', code: e.code, missing: e.missing, message: e.message };
-  return { type: 'error', code: 'unknown', missing: [], message: e instanceof Error ? e.message : String(e) };
+/** zip → model → metrics, reporting each step. Never throws; failures become an 'error' message. */
+export async function analyze(file: Blob | ArrayBuffer | Uint8Array, post: (m: WorkerOut) => void): Promise<void> {
+  try {
+    post({ type: 'stage', stage: 'opening' });
+    let reading = false;
+    const raw = await loadExport(file, (done, total) => {
+      if (!reading) {
+        reading = true;
+        post({ type: 'stage', stage: 'reading' });
+      }
+      post({ type: 'progress', done, total });
+    });
+    post({ type: 'stage', stage: 'crunching' });
+    const model = buildModel(raw);
+    const results = runMetrics(model);
+    post({ type: 'done', model, results });
+  } catch (e) {
+    if (e instanceof ExportError) post({ type: 'error', code: e.code, missing: e.missing });
+    else post({ type: 'error', code: 'unknown', missing: [], detail: e instanceof Error ? e.message : String(e) });
+  }
 }

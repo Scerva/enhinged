@@ -3,7 +3,7 @@ import type { FunnelResult } from '../../metrics/funnel';
 import type { MatchesPerMonthResult } from '../../metrics/matchesPerMonth';
 import type { MatchShapeResult } from '../../metrics/matchShape';
 import type { PeriodTableResult } from '../../metrics/periodTable';
-import { int, num, oneIn, pct } from '../../report/format';
+import { int, num, oneIn, pct } from '../format';
 import { bank } from '../engine';
 
 export const funnel = bank<FunnelResult>({

@@ -4,7 +4,7 @@
  * strongest few.
  */
 import type { MetricId, Results } from '../metrics';
-import { int, num, pct, signedPct } from '../report/format';
+import { int, num, pct, signedPct } from './format';
 import { duration } from './banks/conversation';
 import { dayLabel } from './dates';
 import { fill, hash, type Vars } from './engine';

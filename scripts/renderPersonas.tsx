@@ -1,6 +1,7 @@
 /**
  * Renders the ten persona reports into one static HTML page for previewing without npm:
- * `npx tsx scripts/renderPersonas.tsx [out.html]`, default fixtures/out/personas.html.
+ * `npx tsx --import ./scripts/cssStub.mjs scripts/renderPersonas.tsx [out.html]`, default
+ * fixtures/out/personas.html.
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
@@ -20,12 +21,13 @@ const font = (p: string) => readFileSync(resolve(root, 'node_modules', p)).toStr
 const css = [
   `@font-face{font-family:'Archivo Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(data:font/woff2;base64,${font('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2')}) format('woff2-variations');}`,
   `@font-face{font-family:'IBM Plex Mono';font-style:normal;font-display:swap;font-weight:400;src:url(data:font/woff2;base64,${font('@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2')}) format('woff2');}`,
-  readFileSync(resolve(root, 'src/styles.css'), 'utf8'),
-  `.picker{position:sticky;top:0;z-index:5;background:var(--page);border-bottom:1px solid var(--grid);padding:.75rem 1.5rem}
+  readFileSync(resolve(root, 'src/app/app.css'), 'utf8'),
+  readFileSync(resolve(root, 'src/report/report.css'), 'utf8'),
+  `.picker{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:.75rem 1.5rem}
    .picker ul{list-style:none;margin:0 auto;padding:0;max-width:56rem;display:flex;flex-wrap:wrap;gap:.4rem}
-   .picker a{display:block;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--grid);color:var(--ink);text-decoration:none;font-size:.9rem}
+   .picker a{display:block;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:.9rem}
    .picker a[aria-current=true]{background:var(--accent);border-color:var(--accent);color:#fff}
-   .sketch{max-width:56rem;margin:1.5rem auto 0;padding:0 1.5rem;color:var(--ink-2)}
+   .sketch{max-width:56rem;margin:1.5rem auto 0;padding:0 1.5rem;color:var(--muted)}
    .persona[hidden]{display:none}
    .persona .report{padding-top:1.5rem}
    .persona button.link{display:none}`,

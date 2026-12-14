@@ -3,7 +3,7 @@ import type { DailyCapResult } from '../../metrics/dailyCap';
 import type { SpendResult } from '../../metrics/spend';
 import type { SweepsResult } from '../../metrics/sweeps';
 import type { TrendResult } from '../../metrics/trend';
-import { int, num, pct, signedPct } from '../../report/format';
+import { int, num, pct, signedPct } from '../format';
 import { dayLabel } from '../dates';
 import { bank } from '../engine';
 
