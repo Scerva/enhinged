@@ -119,6 +119,7 @@ button { font: inherit; border-radius: 0; padding: 9px 18px; cursor: pointer; }
 .fix { padding-left: 20px; margin: 0 0 24px; font-size: 0.92rem; }
 .fix li { margin-bottom: 6px; }
 .panel h1 + .bar { margin-top: 24px; }
+.wordmark .en { font-weight: 400; }
 
 @media (max-width: 520px) {
   .panel { padding: 6px; border-radius: 18px; }

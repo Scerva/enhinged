@@ -79,7 +79,9 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
   return (
     <section className="panel">
       <div className="screen">
-        <h1>upload your hinge export</h1>
+        <h1 className="wordmark">
+          <span className="en">en</span>hinged
+        </h1>
         <p className="lede">
           Pick the <code>.zip</code> Hinge emailed you. It's read here in your browser and never uploaded anywhere.
         </p>
