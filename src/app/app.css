@@ -36,7 +36,7 @@ code { font-size: 0.9em; }
 /* The monitor: cream bezel around a dark phosphor screen. */
 .panel {
   width: min(680px, 100%);
-  background: #d9d6c7;
+  background: #cdd0cf;
   border-radius: 22px;
   padding: 22px;
 }
