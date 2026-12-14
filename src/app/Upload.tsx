@@ -15,6 +15,19 @@ export function errorText(e: AnalyzeError): string {
   return MESSAGES[e.code];
 }
 
+/**
+ * Set VITE_SAMPLE at build time to the path of a JSON file ({ "path/in/zip.csv": "csv text" }) to offer
+ * a sample export. JSON rather than a zip so hosts that refuse archives can still serve it.
+ */
+const SAMPLE = import.meta.env.VITE_SAMPLE as string | undefined;
+
+async function loadSample(url: string): Promise<File> {
+  const [{ default: JSZip }, files] = await Promise.all([import('jszip'), fetch(url).then((r) => r.json() as Promise<Record<string, string>>)]);
+  const zip = new JSZip();
+  for (const [path, body] of Object.entries(files)) zip.file(path, body);
+  return new File([await zip.generateAsync({ type: 'blob' })], 'sample-export.zip');
+}
+
 export function Upload(props: { onFile: (f: File) => void; progress: number | null; error: AnalyzeError | null }) {
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
@@ -67,6 +80,17 @@ export function Upload(props: { onFile: (f: File) => void; progress: number | nu
           e.target.value = '';
         }}
       />
+      {SAMPLE && !busy && (
+        <p className="sample">
+          No export handy?{' '}
+          <button
+            className="link"
+            onClick={async () => props.onFile(await loadSample(SAMPLE))}
+          >
+            Try it with made-up sample data
+          </button>
+        </p>
+      )}
       {props.error && (
         <p className="error" role="alert">
           {errorText(props.error)}
