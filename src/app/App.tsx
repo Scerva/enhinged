@@ -134,7 +134,7 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
         {SAMPLE && (
           <p className="how">
             <button className="link" onClick={async () => onFile(await loadSample(SAMPLE!))}>
-              Or try made-up sample data
+              Try sample data.
             </button>
           </p>
         )}
