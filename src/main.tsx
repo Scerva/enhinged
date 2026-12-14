@@ -1,4 +1,12 @@
-// Placeholder entry point. The UI is built in phases 5 and 6.
+import '@fontsource-variable/archivo';
+import '@fontsource/ibm-plex-mono/400.css';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { App } from './app/App';
+import './app/app.css';
 
-createRoot(document.getElementById('root')!).render(<p>Performance Review: under construction.</p>);
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <App />
+  </StrictMode>,
+);
