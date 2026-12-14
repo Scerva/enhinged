@@ -2,7 +2,7 @@ import JSZip from 'jszip';
 import { describe, expect, it } from 'vitest';
 import { makeFixtureZip } from '../scripts/makeFixture';
 import { analyze, type WorkerOut } from '../src/app/analyze';
-import { errorCopy, listOf } from '../src/app/errors';
+import { errorCopy } from '../src/app/errors';
 
 const run = async (data: Uint8Array) => {
   const out: WorkerOut[] = [];
@@ -46,9 +46,5 @@ describe('errorCopy', () => {
       expect(c.body).toBeTruthy();
       expect(c.fix.length).toBeGreaterThan(0);
     }
-  });
-  it('names the missing files in plain English', () => {
-    expect(errorCopy('missing-files', ['match_likes.csv', 'match_skips.csv']).body).toContain('match_likes.csv and match_skips.csv');
-    expect(listOf(['a', 'b', 'c'])).toBe('a, b and c');
   });
 });

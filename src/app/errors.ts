@@ -32,7 +32,7 @@ export function errorCopy(code: ExportErrorCode | 'unknown', missing: string[] =
     case 'missing-files':
       return {
         title: 'Some required files are missing',
-        body: `The zip is a Hinge export, but it doesn't include ${listOf(missing)}. The report can't be built without ${missing.length === 1 ? 'it' : 'them'}.`,
+        body: `The zip is a Hinge export, but the report needs ${missing.length === 1 ? 'this file, which isn\u2019t' : 'these files, which aren\u2019t'} in it:`,
         fix: [
           'If you unzipped and re-zipped the export, make sure every file went back in.',
           'Otherwise request a fresh export. ' + HELP,
@@ -47,7 +47,3 @@ export function errorCopy(code: ExportErrorCode | 'unknown', missing: string[] =
   }
 }
 
-export function listOf(items: string[]): string {
-  if (items.length <= 1) return items[0] ?? 'some files';
-  return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}`;
-}

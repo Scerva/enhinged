@@ -53,14 +53,10 @@ export function App() {
 
   return (
     <main className="shell">
-      <header className="masthead">
-        <span className="mark">Performance Review</span>
-        <span className="tag">Hinge export analysis</span>
-      </header>
       {state.kind === 'idle' && <Picker onFile={start} />}
       {state.kind === 'loading' && <Loading {...state} onCancel={reset} />}
       {state.kind === 'error' && <ErrorScreen {...state} onRetry={reset} />}
-      {state.kind === 'done' && <Loaded model={state.model} fileName={state.fileName} onReset={reset} />}
+      {state.kind === 'done' && <Loaded model={state.model} onReset={reset} />}
     </main>
   );
 }
@@ -127,13 +123,12 @@ const STAGE_LABEL: Record<Stage, string> = {
   crunching: 'Crunching the numbers',
 };
 
-function Loading({ fileName, stage, done, total, onCancel }: { fileName: string; stage: Stage; done: number; total: number; onCancel: () => void }) {
+function Loading({ stage, done, total, onCancel }: { stage: Stage; done: number; total: number; onCancel: () => void }) {
   const determinate = stage === 'reading' && total > 0;
   const pct = determinate ? Math.round((done / total) * 100) : null;
   return (
     <section className="panel">
       <h1>{STAGE_LABEL[stage]}…</h1>
-      <p className="lede mono">{fileName}</p>
       <div
         className={`bar${determinate ? '' : ' indeterminate'}`}
         role="progressbar"
@@ -145,10 +140,7 @@ function Loading({ fileName, stage, done, total, onCancel }: { fileName: string;
         <div className="fill" style={determinate ? { width: `${pct}%` } : undefined} />
       </div>
       <div className="bar-meta mono">
-        <span>
-          {(['opening', 'reading', 'crunching'] as Stage[]).indexOf(stage) + 1} of 3
-        </span>
-        <span>{determinate ? `${fmtMb(done)} of ${fmtMb(total)} · ${pct}%` : ''}</span>
+        <span>{determinate ? `${fmtMb(done)} of ${fmtMb(total)} · ${pct}%` : '\u00a0'}</span>
       </div>
       <button className="ghost" onClick={onCancel}>
         Cancel
@@ -173,7 +165,6 @@ function ErrorScreen({
   const c = errorCopy(code, missing, fileName);
   return (
     <section className="panel error" role="alert">
-      <span className="eyebrow mono">Couldn't read {fileName}</span>
       <h1>{c.title}</h1>
       <p className="lede">{c.body}</p>
       {missing.length > 0 && (
@@ -202,13 +193,12 @@ function ErrorScreen({
   );
 }
 
-function Loaded({ model, fileName, onReset }: { model: Model; fileName: string; onReset: () => void }) {
+function Loaded({ model, onReset }: { model: Model; onReset: () => void }) {
   const sent = model.matches.reduce((s, m) => s + m.nSent, 0);
   const recv = model.matches.reduce((s, m) => s + m.nRecv, 0);
   const day = (d: Date) => d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: model.tz });
   return (
     <section className="panel">
-      <span className="eyebrow mono">{fileName}</span>
       <h1>Export loaded</h1>
       <p className="lede">
         {day(model.firstEvent)} to {day(model.asOf)}, in {model.tz}.
@@ -218,7 +208,6 @@ function Loaded({ model, fileName, onReset }: { model: Model; fileName: string; 
         <Stat label="Matches" value={model.matches.length} />
         <Stat label="Messages" value={sent + recv} />
       </dl>
-      <p className="note">The full report is the next piece of work.</p>
       <button className="ghost" onClick={onReset}>
         Load a different export
       </button>
