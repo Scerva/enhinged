@@ -127,3 +127,15 @@
 @media (forced-colors: active) {
   .bar-fill, .swatch, .bar-marker { forced-color-adjust: none; border: 1px solid CanvasText; }
 }
+
+/* Readout: one tagline per metric, plus combination lines. */
+.combos { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.combos li { border-left: 2px solid var(--accent); padding-left: 0.85rem; font-size: 1.05rem; }
+.readout { margin: 0; display: grid; }
+.readout-row { display: grid; grid-template-columns: minmax(11rem, 16rem) 1fr; gap: 1rem; padding: 0.75rem 0; }
+.readout-row + .readout-row { border-top: 1px solid var(--grid); }
+.readout-row dt { display: flex; flex-direction: column; gap: 0.15rem; }
+.readout-label { font-size: 0.85rem; color: var(--ink-2); }
+.readout-figure { font-family: var(--mono); font-size: 1.05rem; }
+.readout-row dd { margin: 0; align-self: center; }
+@media (max-width: 40rem) { .readout-row { grid-template-columns: 1fr; gap: 0.25rem; } }
