@@ -3,6 +3,7 @@ import { longDate } from './format';
 import { Funnel } from './Funnel';
 import { Openers } from './Openers';
 import { Trend } from './Trend';
+import './report.css';
 
 /** What the page needs from a parsed export. */
 export type Report = { results: Results; tz: string; asOf: Date; firstEvent: Date; firstName: string | null };

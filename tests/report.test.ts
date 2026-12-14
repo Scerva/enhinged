@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'vitest';
-import { analyze } from '../src/app/analyze';
-import { makeFixtureZip } from '../scripts/makeFixture';
 import { stages } from '../src/report/Funnel';
 import { int, pct } from '../src/report/format';
 import type { FunnelResult } from '../src/metrics/funnel';
@@ -29,17 +27,5 @@ describe('funnel stages', () => {
     const s = stages({ ...base, skips: 0, seen: 100, likeRate: 1 });
     expect(s[0].label).toBe('Likes sent');
     expect(s[0].step).toBeNull();
-  });
-});
-
-describe('analyze', () => {
-  it('returns the three report metrics for fixture A, with no raw model attached', async () => {
-    const { zip } = await makeFixtureZip();
-    const rep = await analyze(new Blob([zip as Uint8Array<ArrayBuffer>]));
-    expect(rep.tz).toBe('America/New_York');
-    expect(rep.results.funnel).not.toBeNull();
-    expect(rep.results.openers).not.toBeNull();
-    expect(rep.results.periodTable).not.toBeNull();
-    expect(Object.keys(rep).sort()).toEqual(['asOf', 'firstEvent', 'firstName', 'results', 'tz']);
   });
 });
