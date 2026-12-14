@@ -79,7 +79,7 @@ code { font-size: 0.9em; }
   --near: 0;
   display: inline-block;
   opacity: calc(0.4 + var(--near) * 0.6);
-  transform: scale(calc(1 + var(--near) * 2.2));
+  transform: scale(calc(1 + var(--near) * 0.25));
   text-shadow: 0 0 calc(4px + var(--near) * 14px) rgba(143, 227, 234, calc(0.3 + var(--near) * 0.6));
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.35s ease-out, text-shadow 0.35s ease-out;
   animation: drift 6s ease-in-out infinite alternate;
