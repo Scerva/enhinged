@@ -1,0 +1,29 @@
+import type { Results } from '../metrics';
+import { longDate } from './format';
+import { Funnel } from './Funnel';
+import { Openers } from './Openers';
+import { Trend } from './Trend';
+import './report.css';
+
+/** What the page needs from a parsed export. */
+export type Report = { results: Results; tz: string; asOf: Date; firstEvent: Date; firstName: string | null };
+
+export function ReportPage({ report, onReset }: { report: Report; onReset: () => void }) {
+  const { results: r, tz, asOf, firstEvent, firstName } = report;
+  return (
+    <main className="report">
+      <header className="masthead">
+        <h1>{firstName ? `${firstName}’s Hinge` : 'Your Hinge'}, by the numbers</h1>
+        <p className="period">
+          {longDate(firstEvent, tz)} to {longDate(asOf, tz)}
+        </p>
+        <button className="link" onClick={onReset}>
+          Load a different export
+        </button>
+      </header>
+      <Funnel f={r.funnel} />
+      <Trend t={r.trend} table={r.periodTable} asOf={asOf} tz={tz} />
+      <Openers o={r.openers} />
+    </main>
+  );
+}

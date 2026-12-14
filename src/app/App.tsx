@@ -3,7 +3,9 @@ import type { Results } from '../metrics';
 import type { Model } from '../model/types';
 import type { ExportErrorCode } from '../parse/loadExport';
 import type { Stage, WorkerOut } from './analyze';
+import { ReportPage } from '../report/ReportPage';
 import { errorCopy } from './errors';
+import { loadSample, SAMPLE } from './sample';
 
 type State =
   | { kind: 'idle' }
@@ -51,12 +53,21 @@ export function App() {
     setState({ kind: 'idle' });
   }, [stop]);
 
+  if (state.kind === 'done') {
+    const { model, results } = state;
+    return (
+      <ReportPage
+        report={{ results, tz: model.tz, asOf: model.asOf, firstEvent: model.firstEvent, firstName: model.user.firstName }}
+        onReset={reset}
+      />
+    );
+  }
+
   return (
     <main className="shell">
       {state.kind === 'idle' && <Picker onFile={start} />}
       {state.kind === 'loading' && <Loading {...state} onCancel={reset} />}
       {state.kind === 'error' && <ErrorScreen {...state} onRetry={reset} />}
-      {state.kind === 'done' && <Loaded model={state.model} onReset={reset} />}
     </main>
   );
 }
@@ -113,6 +124,13 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
           .
         </p>
       </details>
+      {SAMPLE && (
+        <p className="how">
+          <button className="link" onClick={async () => onFile(await loadSample(SAMPLE!))}>
+            Or try made-up sample data
+          </button>
+        </p>
+      )}
     </section>
   );
 }
@@ -190,37 +208,6 @@ function ErrorScreen({
         Choose another file
       </button>
     </section>
-  );
-}
-
-function Loaded({ model, onReset }: { model: Model; onReset: () => void }) {
-  const sent = model.matches.reduce((s, m) => s + m.nSent, 0);
-  const recv = model.matches.reduce((s, m) => s + m.nRecv, 0);
-  const day = (d: Date) => d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric', timeZone: model.tz });
-  return (
-    <section className="panel">
-      <h1>Export loaded</h1>
-      <p className="lede">
-        {day(model.firstEvent)} to {day(model.asOf)}, in {model.tz}.
-      </p>
-      <dl className="stats">
-        <Stat label="Likes sent" value={model.likes.length} />
-        <Stat label="Matches" value={model.matches.length} />
-        <Stat label="Messages" value={sent + recv} />
-      </dl>
-      <button className="ghost" onClick={onReset}>
-        Load a different export
-      </button>
-    </section>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: number }) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd className="mono">{value.toLocaleString()}</dd>
-    </div>
   );
 }
 
