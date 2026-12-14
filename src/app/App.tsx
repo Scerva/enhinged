@@ -1,33 +1,21 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { Results } from "../metrics";
-import type { Model } from "../model/types";
-import type { ExportErrorCode } from "../parse/loadExport";
-import type { Stage, WorkerOut } from "./analyze";
-import { ReportPage } from "../report/ReportPage";
-import { errorCopy } from "./errors";
-import { NumberField } from "./NumberField";
-import { loadSample, SAMPLE } from "./sample";
+import { useCallback, useEffect, useRef, useState } from 'react';
+import type { Results } from '../metrics';
+import type { Model } from '../model/types';
+import type { ExportErrorCode } from '../parse/loadExport';
+import type { Stage, WorkerOut } from './analyze';
+import { ReportPage } from '../report/ReportPage';
+import { errorCopy } from './errors';
+import { NumberField } from './NumberField';
+import { loadSample, SAMPLE } from './sample';
 
 type State =
-  | { kind: "idle" }
-  | {
-      kind: "loading";
-      fileName: string;
-      stage: Stage;
-      done: number;
-      total: number;
-    }
-  | {
-      kind: "error";
-      fileName: string;
-      code: ExportErrorCode | "unknown";
-      missing: string[];
-      detail?: string;
-    }
-  | { kind: "done"; fileName: string; model: Model; results: Results };
+  | { kind: 'idle' }
+  | { kind: 'loading'; fileName: string; stage: Stage; done: number; total: number }
+  | { kind: 'error'; fileName: string; code: ExportErrorCode | 'unknown'; missing: string[]; detail?: string }
+  | { kind: 'done'; fileName: string; model: Model; results: Results };
 
 export function App() {
-  const [state, setState] = useState<State>({ kind: "idle" });
+  const [state, setState] = useState<State>({ kind: 'idle' });
   const worker = useRef<Worker | null>(null);
 
   const stop = useCallback(() => {
@@ -39,46 +27,22 @@ export function App() {
   const start = useCallback(
     (file: File) => {
       stop();
-      const w = new Worker(new URL("./analyze.worker.ts", import.meta.url), {
-        type: "module",
-      });
+      const w = new Worker(new URL('./analyze.worker.ts', import.meta.url), { type: 'module' });
       worker.current = w;
       const fileName = file.name;
-      setState({
-        kind: "loading",
-        fileName,
-        stage: "opening",
-        done: 0,
-        total: 0,
-      });
+      setState({ kind: 'loading', fileName, stage: 'opening', done: 0, total: 0 });
       w.onmessage = (e: MessageEvent<WorkerOut>) => {
         const m = e.data;
-        if (m.type === "stage")
-          setState((s) =>
-            s.kind === "loading" ? { ...s, stage: m.stage } : s,
-          );
-        else if (m.type === "progress")
-          setState((s) =>
-            s.kind === "loading" ? { ...s, done: m.done, total: m.total } : s,
-          );
+        if (m.type === 'stage') setState((s) => (s.kind === 'loading' ? { ...s, stage: m.stage } : s));
+        else if (m.type === 'progress') setState((s) => (s.kind === 'loading' ? { ...s, done: m.done, total: m.total } : s));
         else {
           stop();
-          setState(
-            m.type === "done"
-              ? { kind: "done", fileName, model: m.model, results: m.results }
-              : { kind: "error", fileName, ...m },
-          );
+          setState(m.type === 'done' ? { kind: 'done', fileName, model: m.model, results: m.results } : { kind: 'error', fileName, ...m });
         }
       };
       w.onerror = (e) => {
         stop();
-        setState({
-          kind: "error",
-          fileName,
-          code: "unknown",
-          missing: [],
-          detail: e.message,
-        });
+        setState({ kind: 'error', fileName, code: 'unknown', missing: [], detail: e.message });
       };
       w.postMessage(file);
     },
@@ -87,20 +51,14 @@ export function App() {
 
   const reset = useCallback(() => {
     stop();
-    setState({ kind: "idle" });
+    setState({ kind: 'idle' });
   }, [stop]);
 
-  if (state.kind === "done") {
+  if (state.kind === 'done') {
     const { model, results } = state;
     return (
       <ReportPage
-        report={{
-          results,
-          tz: model.tz,
-          asOf: model.asOf,
-          firstEvent: model.firstEvent,
-          firstName: model.user.firstName,
-        }}
+        report={{ results, tz: model.tz, asOf: model.asOf, firstEvent: model.firstEvent, firstName: model.user.firstName }}
         onReset={reset}
       />
     );
@@ -108,9 +66,9 @@ export function App() {
 
   return (
     <main className="shell">
-      {state.kind === "idle" && <Picker onFile={start} />}
-      {state.kind === "loading" && <Loading {...state} onCancel={reset} />}
-      {state.kind === "error" && <ErrorScreen {...state} onRetry={reset} />}
+      {state.kind === 'idle' && <Picker onFile={start} />}
+      {state.kind === 'loading' && <Loading {...state} onCancel={reset} />}
+      {state.kind === 'error' && <ErrorScreen {...state} onRetry={reset} />}
     </main>
   );
 }
@@ -121,20 +79,18 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
   return (
     <section className="panel">
       <div className="screen">
-        <h1>Submit your export for refinement</h1>
+        <h1 className="wordmark">
+          <span className="en">en</span>hinged
+        </h1>
         <p className="lede">
-          The <code>.zip</code> Hinge emailed you is processed on this terminal
-          only. Nothing leaves the room.
+          Pick the <code>.zip</code> Hinge emailed you. It's read here in your browser and never uploaded anywhere.
         </p>
         <div
-          className={`drop${over ? " over" : ""}`}
+          className={`drop${over ? ' over' : ''}`}
           role="button"
           tabIndex={0}
           onClick={() => input.current?.click()}
-          onKeyDown={(e) =>
-            (e.key === "Enter" || e.key === " ") &&
-            (e.preventDefault(), input.current?.click())
-          }
+          onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), input.current?.click())}
           onDragOver={(e) => {
             e.preventDefault();
             setOver(true);
@@ -149,8 +105,8 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
         >
           <NumberField />
           <span className="drop-label">
-            <span className="drop-main">Drop export.zip</span>
-            <span className="drop-sub">or select a file</span>
+            <span className="drop-main">Drop export.zip here</span>
+            <span className="drop-sub">or click to choose a file</span>
           </span>
         </div>
         <input
@@ -160,21 +116,16 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
           hidden
           onChange={(e) => {
             const f = e.target.files?.[0];
-            e.target.value = "";
+            e.target.value = '';
             if (f) onFile(f);
           }}
         />
         <details className="how">
           <summary>Don't have your export yet?</summary>
           <p>
-            In the Hinge app, open Settings and choose Download My Data. Hinge
-            emails you a link to a <code>.zip</code>, usually within a day or
-            two. See{" "}
-            <a
-              href="https://help.hinge.co/hc/en-us/articles/360011235813"
-              target="_blank"
-              rel="noreferrer"
-            >
+            In the Hinge app, open Settings and choose Download My Data. Hinge emails you a link to a <code>.zip</code>, usually within a
+            day or two. See{' '}
+            <a href="https://help.hinge.co/hc/en-us/articles/360011235813" target="_blank" rel="noreferrer">
               Hinge's help page
             </a>
             .
@@ -182,11 +133,8 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
         </details>
         {SAMPLE && (
           <p className="how">
-            <button
-              className="link"
-              onClick={async () => onFile(await loadSample(SAMPLE!))}
-            >
-              Refine a sample file instead
+            <button className="link" onClick={async () => onFile(await loadSample(SAMPLE!))}>
+              Or try made-up sample data
             </button>
           </p>
         )}
@@ -196,47 +144,30 @@ function Picker({ onFile }: { onFile: (f: File) => void }) {
 }
 
 const STAGE_LABEL: Record<Stage, string> = {
-  opening: "Opening the file",
-  reading: "Sorting your records",
-  crunching: "Refining the numbers",
+  opening: 'Opening the zip',
+  reading: 'Reading your files',
+  crunching: 'Crunching the numbers',
 };
 
-function Loading({
-  stage,
-  done,
-  total,
-  onCancel,
-}: {
-  stage: Stage;
-  done: number;
-  total: number;
-  onCancel: () => void;
-}) {
-  const determinate = stage === "reading" && total > 0;
+function Loading({ stage, done, total, onCancel }: { stage: Stage; done: number; total: number; onCancel: () => void }) {
+  const determinate = stage === 'reading' && total > 0;
   const pct = determinate ? Math.round((done / total) * 100) : null;
   return (
     <section className="panel">
       <div className="screen">
         <h1>{STAGE_LABEL[stage]}…</h1>
         <div
-          className={`bar${determinate ? "" : " indeterminate"}`}
+          className={`bar${determinate ? '' : ' indeterminate'}`}
           role="progressbar"
           aria-label={STAGE_LABEL[stage]}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={pct ?? undefined}
         >
-          <div
-            className="fill"
-            style={determinate ? { width: `${pct}%` } : undefined}
-          />
+          <div className="fill" style={determinate ? { width: `${pct}%` } : undefined} />
         </div>
         <div className="bar-meta mono">
-          <span>
-            {determinate
-              ? `${fmtMb(done)} of ${fmtMb(total)} · ${pct}%`
-              : "\u00a0"}
-          </span>
+          <span>{determinate ? `${fmtMb(done)} of ${fmtMb(total)} · ${pct}%` : '\u00a0'}</span>
         </div>
         <button className="ghost" onClick={onCancel}>
           Cancel
@@ -254,7 +185,7 @@ function ErrorScreen({
   onRetry,
 }: {
   fileName: string;
-  code: ExportErrorCode | "unknown";
+  code: ExportErrorCode | 'unknown';
   missing: string[];
   detail?: string;
   onRetry: () => void;

@@ -1,4 +1,4 @@
-/* The upload screens: a cold, clean office terminal. The report keeps its own styles. */
+/* The upload screens: a retro terminal. The report keeps its own styles. */
 :root {
   --bg: #e9ece6;
   --ink: #18211f;
@@ -37,8 +37,8 @@ code { font-size: 0.9em; }
 .panel {
   width: min(680px, 100%);
   background: #cdd0cf;
-  border-radius: 22px;
-  padding: 22px;
+  border-radius: 20px;
+  padding: 8px;
 }
 .screen {
   position: relative;
@@ -47,7 +47,8 @@ code { font-size: 0.9em; }
   border-radius: 14px / 18px;
   padding: 36px 32px 28px;
   color: var(--glow);
-  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  font-weight: 300;
   text-shadow: 0 0 6px rgba(143, 227, 234, 0.45);
   box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.7);
 }
@@ -58,10 +59,10 @@ code { font-size: 0.9em; }
   pointer-events: none;
   background: repeating-linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px);
 }
-.panel h1 { font-size: 1.35rem; font-weight: 400; line-height: 1.3; letter-spacing: 0.01em; margin: 0 0 10px; }
+.panel h1 { text-transform: lowercase; font-size: 1.35rem; font-weight: 700; line-height: 1.3; letter-spacing: 0.01em; margin: 0 0 10px; }
 .panel h2 { font-size: 0.95rem; font-weight: 400; margin: 24px 0 8px; }
 .lede { color: var(--glow-dim); margin: 0 0 24px; font-size: 0.92rem; }
-.screen code { color: var(--glow); }
+.screen code, .screen pre { font-family: inherit; color: var(--glow); }
 
 .drop {
   position: relative;
@@ -119,9 +120,11 @@ button { font: inherit; border-radius: 0; padding: 9px 18px; cursor: pointer; }
 .fix { padding-left: 20px; margin: 0 0 24px; font-size: 0.92rem; }
 .fix li { margin-bottom: 6px; }
 .panel h1 + .bar { margin-top: 24px; }
+.wordmark { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 900; }
+.wordmark .en { font-weight: 100; }
 
 @media (max-width: 520px) {
-  .panel { padding: 12px; border-radius: 16px; }
+  .panel { padding: 6px; border-radius: 18px; }
   .screen { padding: 26px 18px 22px; }
   .numbers { font-size: 0.85rem; }
 }
