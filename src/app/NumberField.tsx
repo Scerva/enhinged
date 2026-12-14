@@ -16,18 +16,22 @@ export function NumberField() {
       })),
     [],
   );
+  /** Desktop only: on touch screens the field stays calm. */
+  const fine =
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
   const onMove = (e: React.PointerEvent) => {
     const box = ref.current;
-    if (!box) return;
-    const r = box.getBoundingClientRect();
+    if (!box || !fine || e.pointerType !== "mouse") return;
     for (const el of box.children as HTMLCollectionOf<HTMLElement>) {
       const c = el.getBoundingClientRect();
-      const dist =
-        Math.hypot(
-          c.left + c.width / 2 - e.clientX,
-          c.top + c.height / 2 - e.clientY,
-        ) / Math.max(r.width, 1);
-      el.style.setProperty("--near", String(Math.max(0, 1 - dist * 6)));
+      const d = Math.hypot(
+        c.left + c.width / 2 - e.clientX,
+        c.top + c.height / 2 - e.clientY,
+      );
+      // Smooth falloff over about 110 px: full size under the cursor, back to rest at the edge.
+      const t = Math.max(0, 1 - d / 110);
+      el.style.setProperty("--near", (t * t * (3 - 2 * t)).toFixed(3));
     }
   };
   const onLeave = () => {
