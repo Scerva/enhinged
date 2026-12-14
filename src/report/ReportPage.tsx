@@ -12,10 +12,9 @@ export function ReportPage({ report, onReset }: { report: Report; onReset: () =>
   return (
     <main className="report">
       <header className="masthead">
-        <p className="kicker">Performance Review{firstName ? ` · ${firstName}` : ''}</p>
-        <h1>Your Hinge, by the numbers</h1>
+        <h1>{firstName ? `${firstName}’s Hinge` : 'Your Hinge'}, by the numbers</h1>
         <p className="period">
-          {longDate(firstEvent, tz)} to {longDate(asOf, tz)} · times in {tz}
+          {longDate(firstEvent, tz)} to {longDate(asOf, tz)}
         </p>
         <button className="link" onClick={onReset}>
           Load a different export
@@ -24,7 +23,6 @@ export function ReportPage({ report, onReset }: { report: Report; onReset: () =>
       <Funnel f={r.funnel} />
       <Trend t={r.trend} table={r.periodTable} asOf={asOf} tz={tz} />
       <Openers o={r.openers} />
-      <footer className="foot">Computed in your browser. Your export was not uploaded anywhere.</footer>
     </main>
   );
 }

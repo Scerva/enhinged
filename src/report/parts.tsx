@@ -1,10 +1,8 @@
 import type { ReactNode } from 'react';
-import { MIN_N } from '../config';
 
-export function Section(props: { id: string; kicker: string; title: string; children: ReactNode }) {
+export function Section(props: { id: string; title: string; children: ReactNode }) {
   return (
     <section className="section" aria-labelledby={`${props.id}-h`}>
-      <p className="kicker">{props.kicker}</p>
       <h2 id={`${props.id}-h`}>{props.title}</h2>
       {props.children}
     </section>
@@ -14,18 +12,15 @@ export function Section(props: { id: string; kicker: string; title: string; chil
 /** Shown in place of a section whose metric returned null. */
 export function NotEnough({ children }: { children: ReactNode }) {
   return (
-    <p className="not-enough">
-      {children} Sections stay hidden until every rate rests on at least {MIN_N} cases.
-    </p>
+<p className="not-enough">{children}</p>
   );
 }
 
-export function Stat(props: { label: string; value: string; note?: string }) {
+export function Stat(props: { label: string; value: string }) {
   return (
     <div className="stat">
       <div className="stat-label">{props.label}</div>
       <div className="stat-value">{props.value}</div>
-      {props.note && <div className="stat-note">{props.note}</div>}
     </div>
   );
 }

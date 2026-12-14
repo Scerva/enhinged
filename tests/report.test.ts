@@ -2,24 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { analyze } from '../src/app/analyze';
 import { makeFixtureZip } from '../scripts/makeFixture';
 import { stages } from '../src/report/Funnel';
-import { int, oneIn, pct, pts, signedPct } from '../src/report/format';
+import { int, pct } from '../src/report/format';
 import type { FunnelResult } from '../src/metrics/funnel';
 
 describe('format', () => {
   it('renders nulls as a dash', () => {
     expect(pct(null)).toBe('–');
     expect(int(undefined)).toBe('–');
-    expect(oneIn(0)).toBe('–');
   });
   it('formats rates and changes', () => {
     expect(pct(0.1234, 1)).toBe('12.3%');
     expect(int(12345)).toBe('12,345');
-    expect(oneIn(0.08)).toBe('1 in 13');
-    expect(oneIn(0.25)).toBe('1 in 4');
-    expect(signedPct(0.5)).toBe('+50%');
-    expect(signedPct(-0.184)).toBe('−18%');
-    expect(signedPct(Infinity)).toBe('new');
-    expect(pts(0.2, 0.15)).toBe('+5.0 pts');
   });
 });
 

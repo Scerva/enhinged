@@ -34,11 +34,9 @@ export function Upload(props: { onFile: (f: File) => void; progress: number | nu
   const busy = props.progress != null;
   return (
     <main className="upload">
-      <p className="kicker">Performance Review</p>
       <h1>Your Hinge, by the numbers</h1>
       <p className="lede">
-        Drop the zip Hinge emailed you (Settings → Download My Data). Everything is computed in this tab; the file never leaves
-        your computer.
+        Drop the zip Hinge emailed you. It’s read in this tab and never uploaded.
       </p>
       <div
         className={`drop ${over ? 'over' : ''} ${busy ? 'busy' : ''}`}
@@ -82,12 +80,11 @@ export function Upload(props: { onFile: (f: File) => void; progress: number | nu
       />
       {SAMPLE && !busy && (
         <p className="sample">
-          No export handy?{' '}
           <button
             className="link"
             onClick={async () => props.onFile(await loadSample(SAMPLE))}
           >
-            Try it with made-up sample data
+            Or try made-up sample data
           </button>
         </p>
       )}

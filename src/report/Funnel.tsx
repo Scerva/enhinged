@@ -1,5 +1,6 @@
 import type { FunnelResult } from '../metrics/funnel';
-import { int, num, oneIn, pct } from './format';
+import { MIN_N } from '../config';
+import { int, num, pct } from './format';
 import { Bar, NotEnough, Section, Stat } from './parts';
 
 type Stage = { label: string; count: number; step: number | null; stepLabel: string };
@@ -18,27 +19,25 @@ export function stages(f: FunnelResult): Stage[] {
 export function Funnel({ f }: { f: FunnelResult | null }) {
   if (!f) {
     return (
-      <Section id="funnel" kicker="01 · Pipeline" title="From like to number">
-        <NotEnough>The export has too few matches to build the funnel.</NotEnough>
+      <Section id="funnel" title="From like to number">
+        <NotEnough>Not enough matches yet (needs {MIN_N}).</NotEnough>
       </Section>
     );
   }
   const rows = stages(f);
   return (
-    <Section id="funnel" kicker="01 · Pipeline" title="From like to number">
+    <Section id="funnel" title="From like to number">
       <div className="stats">
-        <Stat label="Likes per number" value={num(f.likesPerNumber, 0)} note={f.likesPerNumber ? 'likes sent for each number you got' : 'no numbers yet'} />
+        <Stat label="Likes per number" value={num(f.likesPerNumber, 0)} />
         <Stat label="Matches per 100 likes" value={num(f.matchesPer100Likes, 1)} />
-        <Stat label="Got a reply" value={pct(f.replyRate)} note={`${int(f.replied)} of ${int(f.matches)}`} />
-        <Stat label="Ended in a number" value={pct(f.numberRate)} note={oneIn(f.numberRate)} />
+        <Stat label="Matches that ended in a number" value={pct(f.numberRate)} />
       </div>
-      <p className="chart-caption">Each bar is the share of the stage above that made it to this one.</p>
       <table className="funnel">
         <thead>
           <tr>
             <th scope="col">Stage</th>
             <th scope="col" className="num">Count</th>
-            <th scope="col" className="bar-col">Conversion from the stage above</th>
+            <th scope="col" className="bar-col" />
           </tr>
         </thead>
         <tbody>
