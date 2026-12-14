@@ -1,15 +1,9 @@
-import { runMetrics, type Results } from '../metrics';
+import { runMetrics } from '../metrics';
 import { buildModel } from '../model/buildModel';
 import { ExportError, loadExport, type ExportErrorCode } from '../parse/loadExport';
 
-/** What the report page needs. The model itself (and every opener outside `openers`) stays in the worker. */
-export type Report = {
-  results: Results;
-  tz: string;
-  asOf: Date;
-  firstEvent: Date;
-  firstName: string | null;
-};
+import type { Report } from '../report/ReportPage';
+export type { Report };
 
 export type WorkerIn = { file: Blob };
 export type WorkerOut =
