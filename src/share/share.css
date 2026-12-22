@@ -1,0 +1,19 @@
+.share { display: grid; grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); gap: 2rem; align-items: center; }
+.share canvas { display: block; width: 100%; height: auto; border-radius: 12px; }
+.share-side { display: grid; gap: 1.5rem; }
+.share-picks { display: flex; flex-wrap: wrap; gap: 0.5rem; border: 0; margin: 0; padding: 0; }
+.share-picks legend { font-size: 0.85rem; color: var(--ink-2); padding: 0; margin-bottom: 0.6rem; }
+.share-picks label { position: relative; cursor: pointer; }
+.share-picks input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.share-picks span { display: block; padding: 0.45rem 0.8rem; border: 1px solid var(--axis); border-radius: 8px; font-size: 0.9rem; }
+.share-picks input:checked + span { border-color: var(--accent); background: var(--accent-wash); font-weight: 600; }
+.share-picks input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.share-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.share-actions button { border: 1px solid transparent; border-radius: 10px; padding: 0.65rem 1.2rem; font-weight: 600; }
+.share-main { background: #0b6fd6; color: #fff; }
+.share-alt { background: none; color: var(--ink); }
+.share-actions .share-alt { border-color: var(--axis); }
+.share-actions button:disabled { opacity: 0.5; cursor: default; }
+.share-actions button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.share-note { margin: 0; font-size: 0.85rem; color: var(--ink-2); }
+@media (max-width: 44rem) { .share { grid-template-columns: 1fr; gap: 1.5rem; } .share canvas { max-width: 22rem; margin: 0 auto; } }
