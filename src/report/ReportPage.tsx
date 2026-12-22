@@ -4,6 +4,7 @@ import { Funnel } from './Funnel';
 import { Openers } from './Openers';
 import { Readout, Standouts } from './Readout';
 import { Trend } from './Trend';
+import { ShareCard } from '../share/ShareCard';
 import './report.css';
 
 /** What the page needs from a parsed export. */
@@ -23,6 +24,7 @@ export function ReportPage({ report, onReset }: { report: Report; onReset: () =>
         </button>
       </header>
       <Standouts results={r} asOf={asOf} />
+      <ShareCard report={report} />
       <Funnel f={r.funnel} />
       <Trend t={r.trend} table={r.periodTable} asOf={asOf} tz={tz} />
       <Openers o={r.openers} />
