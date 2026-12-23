@@ -48,6 +48,13 @@ describe('tagline banks', () => {
     expect(fill('{pct} at, {under} under', vars)).toBe('5% at, 95% under');
   });
 
+  it('says that who-opens rates are number rates, so they are not read as the share beside them', () => {
+    const lines = [...BANKS.whoOpens.tiers.flatMap((t) => t.lines), ...COMBOS.find((c) => c.id === 'let-her-open')!.lines];
+    const rates = lines.filter((l) => /\{(her|my)Conv\}/.test(l));
+    expect(rates.length).toBeGreaterThan(0);
+    for (const l of rates) expect(l).toContain('number');
+  });
+
   it('never repeats a line within a bank', () => {
     for (const [id, b] of Object.entries(BANKS)) {
       const lines = (b as Bank<never>).tiers.flatMap((t) => t.lines);

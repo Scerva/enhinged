@@ -71,7 +71,7 @@ export const COMBOS: Combo[] = [
     vars: (r) => ({ ratio: num(r.whoOpens!.ratio, 1), her: pct(r.whoOpens!.herShare), herConv: pct(r.whoOpens!.herConv) }),
     lines: [
       'Chats she starts convert {ratio}× better, but she only starts {her}. Your profile should give her something to open on.',
-      'Your best chats begin with her ({herConv}), and she opens just {her}. Better prompts mean more of those.',
+      '{herConv} of the chats she starts end in a number, but she opens just {her}. Better prompts mean more of those.',
       '{ratio}× better when she messages first. Write prompts that practically ask a question.',
       'She opens {her} of chats and those are your best ones. Make her first move easier.',
       'The fastest route to a number is her opener. Right now that happens {her} of the time.',
