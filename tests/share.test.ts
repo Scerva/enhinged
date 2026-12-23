@@ -5,9 +5,17 @@ import { runMetrics } from '../src/metrics';
 import { buildModel } from '../src/model/buildModel';
 import { loadExport } from '../src/parse/loadExport';
 import { cardPeriod, cardStats, compact, headlines } from '../src/share/cardData';
+import { isIOS } from '../src/share/device';
 import { balance, wrap } from '../src/share/drawCard';
 
 describe('share card', () => {
+  it('knows iPhones and iPads, including iPads that report as a Mac', () => {
+    const mac = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15';
+    expect(isIOS({ userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)', maxTouchPoints: 5 })).toBe(true);
+    expect(isIOS({ userAgent: mac, maxTouchPoints: 5 })).toBe(true);
+    expect(isIOS({ userAgent: mac, maxTouchPoints: 0 })).toBe(false);
+    expect(isIOS({ userAgent: 'Mozilla/5.0 (Linux; Android 16; Pixel 10)', maxTouchPoints: 5 })).toBe(false);
+  });
   it('shortens only counts too long for the row', () => {
     expect(compact(9999)).toBe('9,999');
     expect(compact(12345)).toBe('12.3K');
