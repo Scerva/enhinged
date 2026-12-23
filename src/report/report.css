@@ -106,7 +106,7 @@
 .swatch.muted { background: var(--prior); }
 .swatch.marker { width: 2px; height: 14px; border-radius: 0; background: var(--ink); }
 
-.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); gap: 1.5rem 2.5rem; }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr)); gap: 1.5rem 2.5rem; }
 .pair { display: grid; gap: 0.35rem; }
 .pair-head { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.9rem; margin-bottom: 0.15rem; }
 .verdict { font-family: var(--mono); font-size: 0.75rem; }
@@ -121,7 +121,7 @@
   .bar-value { min-width: 0; font-size: 0.8rem; }
   .data.bars th[scope='row'] { width: auto; }
   .data { font-size: 0.85rem; }
-  .data .report thead th { white-space: normal; }
+  .report .data thead th { white-space: normal; vertical-align: bottom; }
   .report th, .report td { padding-right: 0.35rem; }
 }
 @media (forced-colors: active) {
