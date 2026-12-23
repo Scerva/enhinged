@@ -17,6 +17,8 @@ The zip is opened, parsed and analyzed in your browser. There is no server, acco
 
 Share cards are drawn on your device too. Only stats without names, messages, prompt answers or cities can go on one.
 
+Page visits are counted with [GoatCounter](https://www.goatcounter.com/), without cookies. It gets the page address, the site you came from, your screen width and what any web request carries, such as your browser type. Nothing from your export or report is sent.
+
 ## Get your export
 
 In the Hinge app, open **Settings** and choose **Download My Data**. Hinge emails you a link to a `.zip`, usually within a day or two. Leave it zipped.
