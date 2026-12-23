@@ -261,7 +261,7 @@ export const coldOpen = bank<ColdOpenResult>({
 });
 
 export const whoOpens = bank<WhoOpensResult>({
-  label: 'Chats she starts',
+  label: 'Share of chats she starts',
   figure: (r) => pct(r.herShare),
   vars: (r) => ({
     her: pct(r.herShare),
@@ -276,14 +276,14 @@ export const whoOpens = bank<WhoOpensResult>({
       when: (r) => r.ratio !== null && r.ratio >= 2,
       lines: [
         'When she messages first, you get her number {ratio}× as often. Let her open.',
-        'Her openers convert at {herConv}; yours at {myConv}.',
+        '{herConv} of her openers end in a number; {myConv} of yours do.',
         'Chats she starts are {ratio}× more likely to end in a number.',
         'The best chats in your history are the ones she started.',
         'If she messages first, it’s already going well. {herConv} end in a number.',
         'She opens {her} of chats, and those are the ones that work.',
         '{ratio}× better when she goes first. Make your profile easy to open on.',
-        'Your profile does its job when she starts. {herConv}.',
-        'Chats you start: {myConv}. Chats she starts: {herConv}.',
+        'Your profile does its job when she starts: {herConv} end in a number.',
+        'You get a number from {herConv} of the chats she starts and {myConv} of the ones you start.',
         'Her interest is the best predictor here.',
         'When she writes first, you’re most of the way there.',
       ],
@@ -291,13 +291,13 @@ export const whoOpens = bank<WhoOpensResult>({
     {
       when: (r) => r.ratio !== null && r.ratio >= 1.2,
       lines: [
-        'Chats she starts convert a little better: {herConv} versus {myConv}.',
+        'Chats she starts end in a number a little more often: {herConv} versus {myConv}.',
         'She opens {her} of chats, and they go slightly further.',
         'A modest edge when she goes first, {ratio}×.',
         'Her openers do better than yours, but not by a lot.',
-        '{herConv} when she starts, {myConv} when you do.',
+        '{herConv} end in a number when she starts, {myConv} when you do.',
         'Slight advantage to chats she opens.',
-        'She starts {herN} chats; they convert at {herConv}.',
+        'She started {herN} chats, and {herConv} ended in a number.',
         'When she opens, it helps, a bit.',
         'Your chats work either way; hers work a bit better.',
         'She goes first in {her} of matches.',
@@ -307,17 +307,17 @@ export const whoOpens = bank<WhoOpensResult>({
     {
       when: (r) => r.ratio !== null && r.ratio < 0.8,
       lines: [
-        'Chats you start convert better than hers: {myConv} versus {herConv}.',
+        'Chats you start end in a number more often than hers: {myConv} versus {herConv}.',
         'You do better when you lead. {myConv} of your openers end in a number.',
         'Your openers outperform hers. Go first.',
-        'Interesting: when she messages first, it converts less, at {herConv}.',
-        'Leading works for you. {myConv}.',
+        'When she messages first, only {herConv} end in a number.',
+        'Leading works for you: {myConv} of chats you start end in a number.',
         'Your opens beat hers by a clear margin.',
         'She starts {her} of chats, but yours go further.',
         'You’re better at starting than responding.',
-        '{myConv} when you open. Keep taking the first move.',
+        '{myConv} end in a number when you open. Keep taking the first move.',
         'Your first move is your best move.',
-        'Hers: {herConv}. Yours: {myConv}.',
+        '{myConv} of your openers end in a number; {herConv} of hers do.',
       ],
     },
     {
@@ -340,7 +340,7 @@ export const whoOpens = bank<WhoOpensResult>({
       when: () => true,
       lines: [
         'She opens {her} of your chats.',
-        'Who starts matters little for you: {herConv} versus {myConv}.',
+        'Who starts matters little: {herConv} of hers end in a number, {myConv} of yours.',
         '{herN} chats started by her, {myN} by you.',
         'An even playing field between her openers and yours.',
         'She goes first {her} of the time. Both kinds convert similarly.',
