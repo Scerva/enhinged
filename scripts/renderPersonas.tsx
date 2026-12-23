@@ -30,7 +30,7 @@ const css = [
    .sketch{max-width:56rem;margin:1.5rem auto 0;padding:0 1.5rem;color:var(--muted)}
    .persona[hidden]{display:none}
    .persona .report{padding-top:1.5rem}
-   .persona button.link{display:none}`,
+   .persona button.link,.persona [aria-labelledby=share-h]{display:none}`,
 ].join('\n');
 
 const sections: string[] = [];

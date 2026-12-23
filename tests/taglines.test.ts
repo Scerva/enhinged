@@ -43,6 +43,11 @@ describe('tagline banks', () => {
     expect([...covered].sort()).toEqual(Object.keys(BANKS).sort());
   }, 60_000);
 
+  it('counts days under the like limit as the rest of the days at it', () => {
+    const vars = BANKS.dailyCap.vars({ n: 100, cap: 8, firstDay: '2026-01-01', cappedDays: 5, pct: 0.05 });
+    expect(fill('{pct} at, {under} under', vars)).toBe('5% at, 95% under');
+  });
+
   it('never repeats a line within a bank', () => {
     for (const [id, b] of Object.entries(BANKS)) {
       const lines = (b as Bank<never>).tiers.flatMap((t) => t.lines);
