@@ -30,3 +30,6 @@ export const FILLERS = ['or whatever', 'idk', 'lol', 'tbh'];
 
 /** Matches a dating intention that reads like a temporary note. */
 export const STALE_INTENTION_RE = /\d{1,2}\/\d{1,2}|until|visiting|in town|this week/i;
+
+/** The CODE in CODE.goatcounter.com, where page visits are counted. Empty means nothing is counted or sent. */
+export const GOATCOUNTER_CODE: string = 'scervaenhinged';
