@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Report } from '../report/ReportPage';
 import { Section } from '../report/parts';
 import { cardPeriod, cardStats, headlines, type HeadlineId } from './cardData';
+import { isIOS } from './device';
 import { CARD_H, CARD_W, drawCard, loadCardFonts } from './drawCard';
 import './share.css';
 
@@ -43,6 +44,8 @@ export function ShareCard({ report }: { report: Report }) {
 
   if (!headline) return null;
   const canShare = file != null && typeof navigator !== 'undefined' && !!navigator.canShare?.({ files: [file] });
+  // On iOS a download goes to Files. Only the share sheet's Save Image reaches Photos, so it is the one button there.
+  const sheetOnly = canShare && isIOS(navigator);
 
   const save = () => {
     if (!file) return;
@@ -83,12 +86,14 @@ export function ShareCard({ report }: { report: Report }) {
           <div className="share-actions">
             {canShare && (
               <button className="share-main" onClick={share}>
-                Share
+                {sheetOnly ? 'Save or share' : 'Share'}
               </button>
             )}
-            <button className={canShare ? 'share-alt' : 'share-main'} onClick={save} disabled={!file}>
-              Save image
-            </button>
+            {!sheetOnly && (
+              <button className={canShare ? 'share-alt' : 'share-main'} onClick={save} disabled={!file}>
+                Save image
+              </button>
+            )}
           </div>
           <p className="share-note">
             {failed ? 'This browser couldn’t make the image. A screenshot of the card works too.' : 'No names, messages or cities. The image is made on your device.'}
