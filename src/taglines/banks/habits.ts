@@ -124,7 +124,7 @@ export const trend = bank<TrendResult>({
 export const dailyCap = bank<DailyCapResult>({
   label: 'Days you hit the like limit',
   figure: (r) => pct(r.pct),
-  vars: (r) => ({ pct: pct(r.pct), days: int(r.cappedDays), cap: r.cap, n: int(r.n), first: dayLabel(r.firstDay) }),
+  vars: (r) => ({ pct: pct(r.pct), under: pct(1 - r.pct), days: int(r.cappedDays), cap: r.cap, n: int(r.n), first: dayLabel(r.firstDay) }),
   tiers: [
     {
       when: (r) => r.pct >= 0.7,
@@ -149,7 +149,7 @@ export const dailyCap = bank<DailyCapResult>({
       lines: [
         'You hit the like limit on {pct} of days.',
         '{days} days at the cap. Often, not always.',
-        'Capped about half the time.',
+        'Capped {pct} of the time.',
         'You run out of likes regularly: {pct}.',
         '{days} days where you used every like.',
         'The limit catches you most weeks.',
@@ -187,7 +187,7 @@ export const dailyCap = bank<DailyCapResult>({
         'Only {days} capped days.',
         'The cap almost never catches you.',
         'You leave likes on the table most days.',
-        'Selective swiping: under the cap {pct} of the time.',
+        'Selective swiping: under the cap {under} of the time.',
         'You’re not trying to use them all.',
         'Hitting {cap} likes is rare for you.',
         'Plenty of likes left at the end of the day.',
@@ -202,7 +202,7 @@ export const dailyCap = bank<DailyCapResult>({
 });
 
 export const attendance = bank<AttendanceResult>({
-  label: 'Hours in the app per number',
+  label: 'Hours in the app per number, last 12 months',
   figure: (r) => (r.hpn !== null ? num(r.hpn, 1) : `${num(r.hours, 0)} hours`),
   vars: (r) => ({
     hours: num(r.hours, 0),
