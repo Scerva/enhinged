@@ -3,12 +3,16 @@
  * passes is used, and a line is picked from it with a seeded hash so a given report always shows
  * the same line, while two different exports with the same numbers usually don't.
  *
- * Lines are templates: `{name}` is replaced with `vars(result)[name]`.
+ * Lines are templates: `{name}` is replaced with `vars(result)[name]`, and `[he]`-style tokens with the matches'
+ * pronoun (see voice.ts).
  */
+
+import { speak, type Voice } from './voice';
 
 export type Vars = Record<string, string | number>;
 
-export type Tier<R> = { when: (r: R) => boolean; lines: string[] };
+/** `women` replaces `lines` when the report is for a woman. */
+export type Tier<R> = { when: (r: R) => boolean; lines: string[]; women: string[] };
 
 export type Bank<R> = {
   /** Short row label in the readout. */
@@ -53,12 +57,12 @@ export function placeholders(template: string): string[] {
   return [...template.matchAll(/\{(\w+)\}/g)].map((m) => m[1]);
 }
 
-export function pickLine<R>(b: Bank<R>, r: R, seed: string): { tier: number; text: string } | null {
+export function pickLine<R>(b: Bank<R>, r: R, seed: string, voice: Voice): { tier: number; text: string } | null {
   const tier = b.tiers.findIndex((t) => t.when(r));
   if (tier < 0) return null;
-  const lines = b.tiers[tier].lines;
+  const lines = voice.women ? b.tiers[tier].women : b.tiers[tier].lines;
   const line = lines[hash(`${seed}:${tier}`) % lines.length];
-  return { tier, text: fill(line, b.vars(r)) };
+  return { tier, text: fill(speak(line, voice), b.vars(r)) };
 }
 
 export const lineCount = (b: Bank<never>) => b.tiers.reduce((s, t) => s + t.lines.length, 0);

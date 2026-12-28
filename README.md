@@ -25,13 +25,15 @@ In the Hinge app, open **Settings** and choose **Download My Data**. Hinge email
 
 ## What's in the report
 
-- **The funnel:** likes, matches, replies and numbers, and where people drop off
+- **The funnel:** likes, matches, replies and numbers given or received, and where people drop off
 - **Openers:** reply rate by length, and the line you should retire
 - **Conversations:** reply speed, double texts, who carries the chat and who gets the last word
 - **Habits:** when you swipe, how often you hit the like limit, what you've spent
 - **Trends:** this year against the one before
 - **What stands out:** lines that appear only when two or more stats tell a story together
 - **A share card:** pick a headline, then save or share the image
+
+The page asks your gender and orientation to pick the wording. You can skip it, and the answers aren't stored or sent.
 
 A stat with too little data behind it is left out.
 
@@ -46,7 +48,7 @@ export.zip → parse → model → metrics → taglines → report
 | `src/parse` | Reads the zip and its CSVs |
 | `src/model` | Turns rows into matches, messages, likes and sessions |
 | `src/metrics` | One file per stat |
-| `src/taglines` | Prewritten lines, chosen by the range a result falls in |
+| `src/taglines` | Prewritten lines, chosen by the range a result falls in and who the report is for |
 | `src/report` | The report page |
 | `src/share` | The share card, drawn on a canvas |
 | `src/app` | Upload screen and the worker that runs the analysis |

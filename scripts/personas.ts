@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DAY, HOUR, Localizer } from '../src/lib/time';
+import type { Gender, Orientation } from '../src/taglines/voice';
 import { zipFiles } from './makeFixture';
 
 // ---- Seeded randomness ------------------------------------------------------------------------
@@ -80,8 +81,13 @@ export type Persona = {
   stock?: { text: string; share: number; reply: number };
   /** Opener reply multiplier by local day part. */
   dayPart?: Partial<Record<'morning' | 'afternoon' | 'evening' | 'late', number>>;
-  /** Chance an engaged chat ends in her number. */
+  /** Who the report is written for. Straight men unless set. */
+  gender?: Gender;
+  orientation?: Orientation;
+  /** Chance an engaged chat ends in a number. */
   convert: number;
+  /** Share of those where the user gives theirs instead of being given one. */
+  gives?: number;
   herOpenBoost: number;
   /** Multiplier on `convert` for matches in the latest 12 months. */
   recentConvert: number;
@@ -306,7 +312,13 @@ export function personaFiles(p: Persona): Record<string, string> {
         t += herLag;
         if (herLag > 2 * HOUR && chance(r, 0.6)) t = snap(t, p.herHours);
         if (gotNumber && k === turns - 1) {
-          add(t, 'received', `Easier over text, ${pick(r, ['917', '646', '312', '415', '206', '512'])} 555 ${String(phone++).slice(-4)}`);
+          const num = `${pick(r, ['917', '646', '312', '415', '206', '512'])} 555 ${String(phone++).slice(-4)}`;
+          if (p.gives && chance(r, p.gives)) {
+            add(t, 'received', 'Want to move this to text?');
+            add(t + 5 * 60_000, 'sent', `Sure, I'm at ${num}`);
+            break;
+          }
+          add(t, 'received', `Easier over text, ${num}`);
           if (chance(r, 0.4)) add(t + 8 * 60_000, 'sent', 'Great, texting you now');
           break;
         }
@@ -610,9 +622,12 @@ export const PERSONAS: Persona[] = [
   },
   {
     ...BASE,
-    slug: 'luis',
-    name: 'Luis',
-    sketch: 'Los Angeles, 25. Swipes between midnight and 3 a.m., sends roses, never edits his profile.',
+    slug: 'luisa',
+    name: 'Luisa',
+    gender: 'woman',
+    orientation: 'gay',
+    gives: 0.5,
+    sketch: 'Los Angeles, 25. Swipes between midnight and 3 a.m., sends roses, never edits her profile.',
     tz: 'America/Los_Angeles',
     home: 'Los Angeles',
     months: 27,
@@ -711,6 +726,8 @@ export const PERSONAS: Persona[] = [
     ...BASE,
     slug: 'sam',
     name: 'Sam',
+    gender: 'woman',
+    gives: 0.7,
     sketch: 'Austin, 36. Joined eight months ago, so there is no year-over-year comparison yet.',
     tz: 'America/Chicago',
     home: 'Austin',

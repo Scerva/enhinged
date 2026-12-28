@@ -12,7 +12,11 @@ export function stages(f: FunnelResult): Stage[] {
   out.push({ label: 'Likes sent', count: f.likes, step: f.skips > 0 ? f.likeRate : null, stepLabel: 'liked' });
   out.push({ label: 'Matches', count: f.matches, step: f.likes ? f.matches / f.likes : null, stepLabel: 'of likes' });
   out.push({ label: 'Got a reply', count: f.replied, step: f.replyRate, stepLabel: 'of matches' });
-  out.push({ label: 'Got a number', count: f.numbers, step: f.numberRateOfReplied, stepLabel: 'of replies' });
+  out.push({ label: 'Ended in a number', count: f.numbers, step: f.numberRateOfReplied, stepLabel: 'of replies' });
+  if (f.numbers) {
+    out.push({ label: 'You gave yours', count: f.gave, step: f.gave / f.numbers, stepLabel: 'of numbers' });
+    out.push({ label: 'They gave theirs', count: f.got, step: f.got / f.numbers, stepLabel: 'of numbers' });
+  }
   return out;
 }
 

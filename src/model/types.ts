@@ -16,8 +16,11 @@ export type Match = {
   openedBy: Dir;
   /** First message text, only when the user opened. */
   opener?: string;
-  /** First received message that looks like a phone number. The number itself is not kept. */
-  number?: { t: Date; i: number };
+  /**
+   * First message, from either side, that looks like a phone number, and which sides shared one. Numbers the user
+   * sent only count if the match wrote at least once. The number itself is not kept.
+   */
+  number?: { t: Date; i: number; gave: boolean; got: boolean };
   /** Median hours from a received message to the user's next message, at turn switches only. */
   myLatencyMedianH?: number;
   /** Every received→sent turn-switch latency in hours. */

@@ -1,6 +1,7 @@
 import type { MetricId, Results } from '../metrics';
 import { monthYear } from '../report/format';
 import { readout, seedOf } from '../taglines';
+import { speak, type Voice } from '../taglines/voice';
 
 /**
  * Metrics that may headline a share card, in the order they are offered; the first with a result is the default.
@@ -12,7 +13,7 @@ export const HEADLINES = {
   coldOpen: 'Openers answered',
   attendance: 'Hours in the app',
   doubleText: 'Double texts',
-  whoOpens: 'She messages first',
+  whoOpens: '[He] [messages|message] first',
   dailyCap: 'Like limit',
   roses: 'Roses',
   trend: 'Year over year',
@@ -25,11 +26,11 @@ export type CardStat = { label: string; value: string };
 export type CardData = { headline: Headline; stats: CardStat[]; period: string };
 
 /** Every headline this export has enough data for, with the same line the report shows. */
-export function headlines(r: Results, asOf: Date): Headline[] {
-  const rows = new Map(readout(r, seedOf(asOf, r)).rows.map((row) => [row.id, row]));
+export function headlines(r: Results, asOf: Date, voice: Voice): Headline[] {
+  const rows = new Map(readout(r, seedOf(asOf, r), voice).rows.map((row) => [row.id, row]));
   return (Object.keys(HEADLINES) as HeadlineId[]).flatMap((id) => {
     const row = rows.get(id);
-    return row ? [{ id, chip: HEADLINES[id], label: row.label, figure: row.figure, text: row.text }] : [];
+    return row ? [{ id, chip: speak(HEADLINES[id], voice), label: row.label, figure: row.figure, text: row.text }] : [];
   });
 }
 

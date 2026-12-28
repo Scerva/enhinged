@@ -1,6 +1,6 @@
 import { count, rate, tooSmall } from '../lib/stats';
 import type { Model } from '../model/types';
-import { gotNumber } from './util';
+import { hasNumber } from './util';
 
 export type WhoOpensResult = {
   n: number;
@@ -19,8 +19,8 @@ export function whoOpens(m: Model): WhoOpensResult | null {
   if (tooSmall(n)) return null;
   const hers = m.matches.filter((x) => x.openedBy === 'received');
   const mine = m.matches.filter((x) => x.openedBy === 'sent');
-  const herConv = tooSmall(hers.length) ? null : count(hers, gotNumber) / hers.length;
-  const myConv = tooSmall(mine.length) ? null : count(mine, gotNumber) / mine.length;
+  const herConv = tooSmall(hers.length) ? null : count(hers, hasNumber) / hers.length;
+  const myConv = tooSmall(mine.length) ? null : count(mine, hasNumber) / mine.length;
   return {
     n,
     herCount: hers.length,

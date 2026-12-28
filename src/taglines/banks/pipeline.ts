@@ -32,9 +32,13 @@ export const funnel = bank<FunnelResult>({
         '{reply} of matches replied, and none of those turned into a number. The ask is missing, or late.',
         'All of the hard parts are done. The last step is where it falls apart.',
         'Plenty of openings, no closings. {matches} matches, zero numbers.',
-        'Hinge got you to {matches} matches. Getting a number is still on you.',
+        'Hinge got you to {matches} matches. The number is still on you.',
         'If the goal is a date, the scoreboard says 0 so far.',
         'Nothing wrong with the top of the funnel. Look hard at how chats end.',
+      ],
+      women: [
+        '{matches} matches and no numbers in either direction. Nobody has earned yours yet.',
+        'No numbers swapped yet, from {matches} matches. You’re not handing yours to just anyone.',
       ],
     },
     {
@@ -48,10 +52,15 @@ export const funnel = bank<FunnelResult>({
         'At {lpn} likes a number, you could afford to be pickier and still come out ahead.',
         'The funnel narrows the way it should: {matches} matches, {numbers} numbers.',
         'Low effort in, numbers out. {lpn} likes for each one.',
-        'Your matches don’t stall. {numRate} of them end with her number.',
+        'Your matches don’t stall. {numRate} of them end with a number.',
         'The quiet flex: {numbers} numbers without burning through likes.',
         '{mp100} matches per 100 likes, and you convert them. Both halves are working.',
         'Whatever you are doing at the end of a chat, keep doing it.',
+      ],
+      women: [
+        '{numbers} numbers swapped from {likes} likes. When you like someone, it goes somewhere.',
+        'One number for every {lpn} likes. You pick well.',
+        '{likes} likes, {numbers} numbers swapped. Your standards are doing their job.',
       ],
     },
     {
@@ -69,6 +78,10 @@ export const funnel = bank<FunnelResult>({
         'Not a hot streak, not a slump. {lpn} likes per number is a working rate.',
         'Your numbers come in at {numRate} of matches. Good, and fixable to better.',
       ],
+      women: [
+        'About {lpn} likes for each number swapped. You’re choosy, and it mostly pays.',
+        '{numbers} numbers from {matches} matches. The rest didn’t make the cut, or didn’t ask.',
+      ],
     },
     {
       when: (r) => (r.likesPerNumber ?? Infinity) <= 300,
@@ -84,6 +97,10 @@ export const funnel = bank<FunnelResult>({
         'A long road to each number. Shortening it is mostly about who you like and what you say first.',
         'The funnel is wide at the top and thin at the bottom. {matches} matches, {numbers} numbers.',
         'At {lpn} likes a number, a few smarter likes beat a lot of fast ones.',
+      ],
+      women: [
+        '{lpn} likes for each number swapped. A lot of people are getting a chance and wasting it.',
+        '{matches} matches, {numbers} numbers. Plenty of interest, not much follow-through.',
       ],
     },
     {
@@ -101,6 +118,10 @@ export const funnel = bank<FunnelResult>({
         'The funnel is doing what funnels do, a bit too enthusiastically.',
         '{noReply} of matches go silent before saying anything. That is where to start.',
         'The numbers exist, they are just rare. {numbers} from {likes} likes.',
+      ],
+      women: [
+        '{lpn} likes per number. You’re not too picky. They’re too slow.',
+        '{numbers} numbers from {matches} matches. That’s a lot of small talk for not much.',
       ],
     },
   ],
@@ -136,6 +157,10 @@ export const matchShape = bank<MatchShapeResult>({
         'Your matches tend to go quiet before they start. {dead} never wrote at all.',
         'Silence is the most common outcome here, at {dead}.',
       ],
+      women: [
+        '{dead} of your matches never wrote to you. They swiped, matched and forgot how to type.',
+        '{dead} of matches never said a word. A match is not a conversation.',
+      ],
     },
     {
       when: (r) => r.share10plus >= 0.35,
@@ -145,12 +170,16 @@ export const matchShape = bank<MatchShapeResult>({
         'Median chat: {med} messages. People stick around to talk to you.',
         'Long conversations are normal for you. {ten} go past ten messages.',
         '{week} of chats are still going a week later. That is patience on both sides.',
-        'When she replies, it turns into a real exchange. {recv} messages back per match on average.',
+        'When [he] [replies|reply], it turns into a real exchange. {recv} messages back per match on average.',
         'Talking is not the problem. {ten} of chats run long.',
         'Your matches don’t fizzle; they linger. Maybe too long, if no one asks.',
         'A chatty match list. {med} messages is your typical conversation.',
         'Conversations last here. {week} still alive after a week.',
         'You keep chats alive past the small talk {ten} of the time.',
+      ],
+      women: [
+        '{ten} of your chats pass ten messages. People want to keep talking to you.',
+        'Your typical chat runs {med} messages. You’re good company, even on Hinge.',
       ],
     },
     {
@@ -168,6 +197,10 @@ export const matchShape = bank<MatchShapeResult>({
         'Most chats end the day they start, at {sameDay}.',
         'If a chat is going to work, it seems to work on day one.',
       ],
+      women: [
+        '{sameDay} of chats are over the day they start. You work out who’s boring quickly.',
+        '{sameDay} of your chats don’t see a second day. You don’t drag things out.',
+      ],
     },
     {
       when: (r) => r.sentPerMatch > r.recvPerMatch * 1.5,
@@ -176,13 +209,17 @@ export const matchShape = bank<MatchShapeResult>({
         '{sent} out, {recv} back per match. The conversation leans your way.',
         'Your side of the chat is heavier: {sent} versus {recv} per match.',
         'You write more than you read. {sent} to {recv} per match.',
-        'Average match: you {sent} messages, her {recv}. That is effort, not momentum.',
+        'Average match: you {sent} messages, [him] {recv}. That is effort, not momentum.',
         'More sent than received, consistently. {sent} to {recv}.',
         'You keep chats alive single-handedly more often than not.',
         'The typical chat is {med} messages, and you wrote most of them.',
-        'You put in {sent} messages per match. She puts in {recv}.',
-        'Your typing outpaces her replies by a clear margin.',
+        'You put in {sent} messages per match. [He] [puts|put] in {recv}.',
+        'Your typing outpaces [his] replies by a clear margin.',
         'You carry the volume. {sent} to {recv}.',
+      ],
+      women: [
+        'You send {sent} messages per match and get {recv} back. Hold out for someone who asks a question.',
+        '{sent} from you, {recv} from [him]. You’re hosting this conversation.',
       ],
     },
     {
@@ -193,12 +230,17 @@ export const matchShape = bank<MatchShapeResult>({
         '{ten} of chats go past ten messages. A fair share of real conversations.',
         'A typical chat runs {med} messages, about evenly split.',
         'Nothing extreme here: {dead} silent, {ten} long, the rest in between.',
-        '{sent} sent and {recv} received per match. You meet her halfway.',
+        '{sent} sent and {recv} received per match. You meet [him] halfway.',
         'Your chats are about average length, which is fine. Length isn’t the goal.',
         'A balanced inbox. Some silence, some long talks, mostly in between.',
         '{week} of chats are still active after a week. Slow burns exist here.',
         'The shape of a working inbox: {dead} silent, {med} messages typical.',
-        'She opens {herFirst} of chats, and they tend to run {med} messages.',
+        '[He] [opens|open] {herFirst} of chats, and they tend to run {med} messages.',
+      ],
+      women: [
+        '{med} messages is your typical chat. Enough to tell.',
+        '{ten} of chats pass ten messages. The others told you what you needed sooner.',
+        '{dead} of matches never wrote back. The rest at least tried.',
       ],
     },
   ],
@@ -230,6 +272,10 @@ export const matchesPerMonth = bank<MatchesPerMonthResult>({
         'The match counter has not moved in 12 months.',
         'Hinge has been very quiet for a year.',
       ],
+      women: [
+        'No matches in 12 months. You had better things to do.',
+        'A full year without a match. Either you took a break or you deserved one.',
+      ],
     },
     {
       when: (r) => r.prior !== null && r.prior > 0 && r.recent >= r.prior * 1.3,
@@ -245,6 +291,10 @@ export const matchesPerMonth = bank<MatchesPerMonthResult>({
         'You get about {weekly} matches a week now. Last year was slower.',
         'A better year at the top of the funnel: {recentCount} matches.',
         'Up and to the right: {recent} a month, from {prior}.',
+      ],
+      women: [
+        '{recent} matches a month, up from {prior}. You’re in demand.',
+        '{recentCount} matches this year, {priorCount} the year before. Whatever you changed, they noticed.',
       ],
     },
     {
@@ -262,6 +312,10 @@ export const matchesPerMonth = bank<MatchesPerMonthResult>({
         'The top of the funnel is narrowing: {recent} matches a month.',
         'Something cooled. {change} in matches year over year.',
       ],
+      women: [
+        '{recent} matches a month, down from {prior}. You may just be done saying yes to everyone.',
+        '{recentCount} matches this year, {priorCount} last year. A shorter list is easier to read.',
+      ],
     },
     {
       when: (r) => r.prior === null,
@@ -278,6 +332,10 @@ export const matchesPerMonth = bank<MatchesPerMonthResult>({
         'Year one: {recentCount} matches.',
         'The baseline is set at {recent} matches a month.',
       ],
+      women: [
+        '{recent} matches a month so far. Your inbox is just getting started.',
+        '{recentCount} matches in your first year. Next year has something to beat.',
+      ],
     },
     {
       when: () => true,
@@ -293,6 +351,10 @@ export const matchesPerMonth = bank<MatchesPerMonthResult>({
         'Year over year, matches are basically unchanged.',
         'Stable top of funnel. Any gains will have to come later in the chat.',
         'Same volume as last year. Whether that is good depends on what happens after.',
+      ],
+      women: [
+        'About {weekly} matches a week, same as last year. The supply is steady. The quality is another question.',
+        '{recent} matches a month, {prior} last year. Your appeal hasn’t moved.',
       ],
     },
   ],
@@ -327,6 +389,10 @@ export const periodTable = bank<PeriodTableResult>({
         'All-time number rate: {allNum}. The yearly split will fill in.',
         'Too few matches to split fairly. The total tells the story for now.',
       ],
+      women: [
+        'One of these periods has too few matches to judge. All time, {allNum} of matches ended in a number.',
+        'Too little on one side to compare the years. You can’t rush good data.',
+      ],
     },
     {
       when: (r) => r.latest.numberRate! >= r.earlier.numberRate! + 0.05,
@@ -339,9 +405,13 @@ export const periodTable = bank<PeriodTableResult>({
         'Number rate up from {earlierNum} to {latestNum}. Same app, sharper player.',
         'Year over year, more chats turn into numbers.',
         'This year’s matches go further: {latestTen} pass ten messages, against {earlierTen}.',
-        'An improving record. {latestNum} of recent matches got you a number.',
+        'An improving record. {latestNum} of recent matches ended in a number.',
         'Practice is paying off. {earlierNum} became {latestNum}.',
         'This is the year the endings got better.',
+      ],
+      women: [
+        '{latestNum} of this year’s matches ended in numbers, up from {earlierNum}. You’re choosing better.',
+        '{earlierNum} before, {latestNum} now. Your matches learned to follow through.',
       ],
     },
     {
@@ -359,6 +429,10 @@ export const periodTable = bank<PeriodTableResult>({
         'A step back this year at the end of the funnel.',
         'Before: {earlierNum}. Now: {latestNum}. The difference is real.',
       ],
+      women: [
+        '{latestNum} of this year’s matches ended in numbers, down from {earlierNum}. Slim pickings.',
+        '{earlierNum} used to end in a number. Now it’s {latestNum}. They’ve gotten worse at earning one.',
+      ],
     },
     {
       when: (r) => r.latest.replyRate !== null && r.earlier.replyRate !== null && r.latest.replyRate - r.earlier.replyRate >= 0.08,
@@ -373,6 +447,10 @@ export const periodTable = bank<PeriodTableResult>({
         'Openers improved. Closers didn’t, yet.',
         'More replies, same number rate. Half a step forward.',
         'Matches respond more this year: {earlierReply} to {latestReply}.',
+      ],
+      women: [
+        '{latestReply} of matches write back now, up from {earlierReply}. Now they need a plan.',
+        'More of your matches reply this year, {latestReply}. They still take as long to do anything about it.',
       ],
     },
     {
@@ -389,6 +467,10 @@ export const periodTable = bank<PeriodTableResult>({
         'You are the same player you were a year ago, statistically.',
         'Number rate steady around {allNum}.',
         'This year and last year are close enough to call a tie.',
+      ],
+      women: [
+        'New faces, much the same pace: {latestNum} ended in a number this year, {earlierNum} before.',
+        '{latestNum} of matches ended in a number this year, {earlierNum} before. Not enough of a change to read into.',
       ],
     },
   ],
@@ -440,6 +522,10 @@ export const byPeriod = bank<ByPeriodResult>({
         'A seasonal swiper. Several quarters off, then {busyMatches} matches in {busy}.',
         'You take long breaks, which may be the healthiest stat on this page.',
       ],
+      women: [
+        '{empty} quarters without a match. You leave when you’ve had enough, which is healthy.',
+        'You’ve taken {empty} quarters off. Hinge was still here when you got back.',
+      ],
     },
     {
       when: (r) => bestQ(r) !== null && bestQ(r)!.label === r.quarters[r.quarters.length - 1].label,
@@ -454,6 +540,10 @@ export const byPeriod = bank<ByPeriodResult>({
         '{best} is your best quarter, and it’s not over yet.',
         'Best results ever, this quarter. Ride it.',
         'Current form: the best it has been. {bestRate} in {best}.',
+      ],
+      women: [
+        '{best} is your best quarter yet, and you’re in it. {bestRate} of matches ended in a number.',
+        'You’re having your best quarter right now: {bestRate} in {best}.',
       ],
     },
     {
@@ -471,6 +561,10 @@ export const byPeriod = bank<ByPeriodResult>({
         'Hot and cold: {best} at {bestRate}, {worst} at {worstRate}.',
         '{worst} was rough. {best} made up for it.',
       ],
+      women: [
+        '{best} was a good one: {bestRate} ended in a number. {worst} managed {worstRate}.',
+        'In {best}, {bestRate} of matches ended in a number. In {worst}, {worstRate}. Some seasons are just worse.',
+      ],
     },
     {
       when: (r) => bestQ(r) !== null,
@@ -486,6 +580,10 @@ export const byPeriod = bank<ByPeriodResult>({
         '{busy} was busiest, {best} was best. Not always the same quarter.',
         'Small differences between quarters. {best} came out ahead.',
       ],
+      women: [
+        '{best} was slightly better than the rest, at {bestRate}. You’re the same catch all year.',
+        'No bad quarters to speak of. {best} came out on top.',
+      ],
     },
     {
       when: () => true,
@@ -500,6 +598,10 @@ export const byPeriod = bank<ByPeriodResult>({
         '{years} years of data, sliced too thin to compare quarters.',
         'Each quarter is a small sample. The yearly view is more reliable.',
         'Busiest quarter: {busy}. Best quarter: not enough data to say.',
+      ],
+      women: [
+        '{busy} was your busiest quarter, with {busyMatches} matches. Too few in the others to compare.',
+        'You were most popular in {busy}: {busyMatches} matches.',
       ],
     },
   ],

@@ -17,11 +17,12 @@ describe('format', () => {
 describe('funnel stages', () => {
   const base: FunnelResult = {
     n: 20, likes: 100, skips: 300, seen: 400, likeRate: 0.25, matches: 20, matchesPer100Likes: 20,
-    replied: 16, replyRate: 0.8, numbers: 4, numberRate: 0.2, likesPerNumber: 25, numberRateOfReplied: 0.25,
+    replied: 16, replyRate: 0.8, numbers: 4, gave: 1, got: 3, numberRate: 0.2, likesPerNumber: 25, numberRateOfReplied: 0.25,
   };
   it('includes profiles seen when there are skips', () => {
-    expect(stages(base).map((s) => s.label)).toEqual(['Profiles seen', 'Likes sent', 'Matches', 'Got a reply', 'Got a number']);
+    expect(stages(base).map((s) => s.label)).toEqual(['Profiles seen', 'Likes sent', 'Matches', 'Got a reply', 'Ended in a number', 'You gave yours', 'They gave theirs']);
     expect(stages(base)[2].step).toBeCloseTo(0.2);
+    expect(stages(base)[5].step).toBeCloseTo(0.25);
   });
   it('drops profiles seen when the export has no skips', () => {
     const s = stages({ ...base, skips: 0, seen: 100, likeRate: 1 });

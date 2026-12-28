@@ -1,7 +1,7 @@
 import { count, tooSmall } from '../lib/stats';
 import { monthsBetween } from '../lib/time';
 import type { Model } from '../model/types';
-import { gotNumber, historyStart, windows, within } from './util';
+import { hasNumber, historyStart, windows, within } from './util';
 
 export type TrendResult = {
   n: number;
@@ -26,8 +26,8 @@ export function trend(m: Model): TrendResult | null {
   const recent = m.matches.filter((x) => within(x.start, recentStart, end));
   const prior = m.matches.filter((x) => within(x.start, priorStart, recentStart));
   if (tooSmall(recent.length) || tooSmall(prior.length)) return null;
-  const recentNumbers = count(recent, gotNumber);
-  const priorNumbers = count(prior, gotNumber);
+  const recentNumbers = count(recent, hasNumber);
+  const priorNumbers = count(prior, hasNumber);
   const recentRate = recentNumbers / recent.length;
   const priorRate = priorNumbers / prior.length;
   const rel = priorRate > 0 ? (recentRate - priorRate) / priorRate : recentRate > 0 ? Infinity : 0;

@@ -2,7 +2,7 @@ import { SESSION_GAP_MIN } from '../config';
 import { count, tooSmall } from '../lib/stats';
 import { DAY, HOUR } from '../lib/time';
 import type { Model } from '../model/types';
-import { gotNumber, loc } from './util';
+import { hasNumber, loc } from './util';
 
 export type AttendanceResult = {
   /** Active local days in the last 365 days. */
@@ -42,7 +42,7 @@ export function attendance(m: Model): AttendanceResult | null {
   if (!Number.isNaN(prev)) totalMs += prev - sStart;
   if (tooSmall(days.size)) return null;
   const inWin = (d: Date) => d.getTime() > start && d.getTime() <= end;
-  const numbers = count(m.matches, (x) => gotNumber(x) && inWin(x.number!.t));
+  const numbers = count(m.matches, (x) => hasNumber(x) && inWin(x.number!.t));
   const matches = count(m.matches, (x) => inWin(x.start));
   const hours = totalMs / HOUR;
   return {

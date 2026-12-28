@@ -11,7 +11,8 @@ export function windows(m: Model) {
 export const within = (t: Date, after: Date, upTo: Date): boolean => t.getTime() > after.getTime() && t.getTime() <= upTo.getTime();
 
 export const replied = (x: Match) => x.nRecv > 0;
-export const gotNumber = (x: Match) => x.number !== undefined;
+/** Either side shared a number. */
+export const hasNumber = (x: Match) => x.number !== undefined;
 
 /** Earliest swipe or match: how far back the activity history goes. */
 export function historyStart(m: Model): Date {

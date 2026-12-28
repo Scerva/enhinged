@@ -46,7 +46,7 @@ const ROWS: { label: string; cell: (c: PeriodColumn) => string }[] = [
   { label: 'They messaged first', cell: (c) => pct(c.herFirstRate) },
   { label: '10+ messages', cell: (c) => pct(c.tenPlusRate) },
   { label: 'Median messages', cell: (c) => num(c.medianMsgs, 1) },
-  { label: 'Got a number', cell: (c) => pct(c.numberRate) },
+  { label: 'Ended in a number', cell: (c) => pct(c.numberRate) },
 ];
 
 export function Trend({ t, table, asOf, tz }: { t: TrendResult | null; table: PeriodTableResult | null; asOf: Date; tz: string }) {
