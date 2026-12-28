@@ -1,7 +1,7 @@
 import { count, rate, tooSmall } from '../lib/stats';
 import { DAY } from '../lib/time';
 import type { Match, Model } from '../model/types';
-import { gotNumber, loc, replied } from './util';
+import { hasNumber, loc, replied } from './util';
 
 export type PeriodRow = {
   label: string;
@@ -24,7 +24,7 @@ export type ByPeriodResult = {
 
 function row(label: string, xs: Match[], partial: boolean): PeriodRow {
   const r = count(xs, replied);
-  const num = count(xs, gotNumber);
+  const num = count(xs, hasNumber);
   return { label, matches: xs.length, replied: r, replyRate: rate(r, xs.length), numbers: num, numberRate: rate(num, xs.length), partial };
 }
 

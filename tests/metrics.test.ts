@@ -4,6 +4,7 @@
  */
 import { beforeAll, describe, expect, it } from 'vitest';
 import { DAY, HOUR } from '../src/lib/time';
+import { buildModel } from '../src/model/buildModel';
 import { loadFixtureA, type Loaded } from './setup';
 
 let L: Loaded;
@@ -47,10 +48,30 @@ describe('parsing and model', () => {
     for (const m of matchesOf('N1')) expect(m.number?.i).toBe(12);
   });
 
-  it('ignores a phone number the user sent', () => {
+  it('counts a number the user gave out, and says who shared it', () => {
     const [g] = matchesOf('G');
     expect(g.nRecv).toBe(2);
-    expect(g.number).toBeUndefined();
+    expect(g.number).toMatchObject({ i: 3, gave: true, got: false });
+    for (const m of matchesOf('N1')) expect(m.number).toMatchObject({ gave: false, got: true });
+  });
+
+  it('counts a chat where both sides shared a number once, and skips numbers sent to someone who never wrote', () => {
+    const row = (match_id: string, action: string, min: number, message: string) => ({ match_id, action, message, timestamp: `2026-01-01 10:0${min}:00` });
+    const m = buildModel({
+      files: {
+        chat_message: [
+          row('both', 'received', 1, 'text me, 212 555 0101'),
+          row('both', 'sent', 2, 'just did, mine is 415-555-0123'),
+          row('silent', 'sent', 1, 'text me, 415-555-0123'),
+        ],
+      },
+      purchases: null,
+      http: null,
+    });
+    const by = new Map(m.matches.map((x) => [x.id, x]));
+    expect(by.get('both')!.number).toMatchObject({ i: 1, gave: true, got: true });
+    expect(by.get('silent')!.number).toBeUndefined();
+    expect(JSON.stringify(m)).not.toMatch(/555/);
   });
 
   it('keeps the 0-received, 6-sent chat', () => {
@@ -110,12 +131,12 @@ describe('privacy', () => {
 describe('funnel and per match', () => {
   it('funnel', () => {
     const f = L.r.funnel!;
-    expect(f).toMatchObject({ n: 60, likes: 5084, skips: 5084, seen: 10168, matches: 60, replied: 34, numbers: 12 });
+    expect(f).toMatchObject({ n: 60, likes: 5084, skips: 5084, seen: 10168, matches: 60, replied: 34, numbers: 13, gave: 1, got: 12 });
     close(f.likeRate, 0.5);
     close(f.replyRate, 34 / 60);
-    close(f.numberRate, 0.2);
-    close(f.likesPerNumber, 5084 / 12);
-    close(f.numberRateOfReplied, 12 / 34);
+    close(f.numberRate, 13 / 60);
+    close(f.likesPerNumber, 5084 / 13);
+    close(f.numberRateOfReplied, 13 / 34);
     close(f.matchesPer100Likes, (60 / 5084) * 100);
   });
 
@@ -138,9 +159,9 @@ describe('funnel and per match', () => {
   it('periodTable', () => {
     const t = L.r.periodTable!;
     expect(t.earlier).toMatchObject({ matches: 30, replied: 15, herFirst: 7, tenPlus: 10, numbers: 4 });
-    expect(t.latest).toMatchObject({ matches: 30, replied: 19, herFirst: 9, tenPlus: 13, numbers: 8 });
-    expect(t.all).toMatchObject({ matches: 60, replied: 34, herFirst: 16, tenPlus: 23, numbers: 12, medianMsgs: 7 });
-    close(t.latest.numberRate, 8 / 30);
+    expect(t.latest).toMatchObject({ matches: 30, replied: 19, herFirst: 9, tenPlus: 13, numbers: 9 });
+    expect(t.all).toMatchObject({ matches: 60, replied: 34, herFirst: 16, tenPlus: 23, numbers: 13, medianMsgs: 7 });
+    close(t.latest.numberRate, 9 / 30);
   });
 
   it('byPeriod', () => {
@@ -151,7 +172,7 @@ describe('funnel and per match', () => {
       const k = `Q${Math.floor((mo - 1) / 3) + 1} ${y}`;
       const w = want.get(k) ?? { matches: 0, numbers: 0 };
       w.matches++;
-      if (m.arch === 'N1' || m.arch === 'N2') w.numbers++;
+      if (m.arch === 'N1' || m.arch === 'N2' || m.arch === 'G') w.numbers++;
       want.set(k, w);
     }
     expect(b.quarters.map((q) => q.label)).toEqual(['Q4 2024', 'Q1 2025', 'Q2 2025', 'Q3 2025', 'Q4 2025', 'Q1 2026', 'Q2 2026', 'Q3 2026', 'Q4 2026']);
@@ -165,7 +186,7 @@ describe('funnel and per match', () => {
       [2025, 60 - want.get('Q4 2024')!.matches - b.years[2].matches],
       [2026, b.years[2].matches],
     ]);
-    expect(b.years.reduce((s, y) => s + y.numbers, 0)).toBe(12);
+    expect(b.years.reduce((s, y) => s + y.numbers, 0)).toBe(13);
     expect(b.years[2].partial).toBe(true);
   });
 });
@@ -175,8 +196,8 @@ describe('behavior', () => {
     const r = L.r.replySpeed!;
     expect(r.n).toBe(34);
     close(r.medianH, 1);
-    expect(r.buckets.map((b) => [b.n, b.hits])).toEqual([[7, 6], [6, 6], [0, 0], [10, 0], [11, 0]]);
-    close(r.fastPct, 12 / 13);
+    expect(r.buckets.map((b) => [b.n, b.hits])).toEqual([[7, 7], [6, 6], [0, 0], [10, 0], [11, 0]]);
+    close(r.fastPct, 1);
     close(r.slowPct, 0);
   });
 
@@ -184,7 +205,7 @@ describe('behavior', () => {
     const b = L.r.balance!;
     expect(b.n).toBe(34);
     close(b.ratio, 7 / 6);
-    expect(b.buckets.map((x) => [x.n, x.hits])).toEqual([[10, 0], [12, 12], [1, 0], [11, 0]]);
+    expect(b.buckets.map((x) => [x.n, x.hits])).toEqual([[10, 0], [12, 12], [1, 1], [11, 0]]);
     close(b.evenPct, 1);
     close(b.heavyPct, 0);
     expect([b.heavyCount, b.heavyNumbers]).toEqual([11, 0]);
@@ -229,8 +250,8 @@ describe('behavior', () => {
     expect([w.herCount, w.myCount]).toEqual([16, 44]);
     close(w.herShare, 16 / 60);
     close(w.herConv, 6 / 16);
-    close(w.myConv, 6 / 44);
-    close(w.ratio, 2.75);
+    close(w.myConv, 7 / 44);
+    close(w.ratio, 6 / 16 / (7 / 44));
   });
 
   it('timing', () => {
@@ -255,18 +276,18 @@ describe('behavior', () => {
 
   it('numberMoment', () => {
     const n = L.r.numberMoment!;
-    expect(n.i).toBe(13);
-    close(n.hours, (25 + 48 + 5 / 60) / 2);
+    expect(n.i).toBe(12);
+    close(n.hours, 25);
     expect(n.reached).toBe(12);
     close(n.pct, 1);
   });
 
   it('trend', () => {
     const t = L.r.trend!;
-    expect(t).toMatchObject({ recentMatches: 30, priorMatches: 30, recentNumbers: 8, priorNumbers: 4 });
-    close(t.rel, 1);
+    expect(t).toMatchObject({ recentMatches: 30, priorMatches: 30, recentNumbers: 9, priorNumbers: 4 });
+    close(t.rel, 1.25);
     expect([t.recentLikes, t.priorLikes]).toEqual([L.truth.likesRecent, L.truth.likesPrior]);
-    close(t.recentLPN, L.truth.likesRecent / 8);
+    close(t.recentLPN, L.truth.likesRecent / 9);
     close(t.priorLPN, L.truth.likesPrior / 4);
   });
 });
@@ -279,10 +300,10 @@ describe('operations', () => {
 
   it('attendance', () => {
     const a = L.r.attendance!;
-    expect(a).toMatchObject({ days: 366, sessions: 730, numbers: 8, matches: 30 });
+    expect(a).toMatchObject({ days: 366, sessions: 730, numbers: 9, matches: 30 });
     close(a.hours, 18250 / 60);
     close(a.perDay, 730 / 366);
-    close(a.hpn, 18250 / 60 / 8);
+    close(a.hpn, 18250 / 60 / 9);
     close(a.minutesPerMatch, 18250 / 30);
   });
 

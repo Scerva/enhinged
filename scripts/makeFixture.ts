@@ -15,7 +15,7 @@
  *   D1    me      8 / 6             1     1     0     –        –        "hey" (stock opener), 8:30 a.m.
  *   D2    me      6 / 5             2     2     0     –        –        "Hi there" + unanswered double text, 1 p.m.
  *   E     me      1 / 0             6     6     0     –        –        possible deleted account, 5 double texts
- *   G     me      0 / 1             5     3     2     10 min   –        user SENDS a phone number: must not count
+ *   G     me      0 / 1             5     3     2     10 min   –        user SENDS a phone number: counts as given
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';

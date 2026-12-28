@@ -1,6 +1,6 @@
 import { count, median, rate, tooSmall } from '../lib/stats';
 import type { Match, Model } from '../model/types';
-import { gotNumber, replied, windows, within } from './util';
+import { hasNumber, replied, windows, within } from './util';
 
 export type PeriodColumn = {
   matches: number;
@@ -24,7 +24,7 @@ function column(xs: Match[]): PeriodColumn {
   const r = count(xs, replied);
   const h = count(xs, (x) => x.openedBy === 'received');
   const t = count(xs, (x) => x.msgs.length >= 10);
-  const num = count(xs, gotNumber);
+  const num = count(xs, hasNumber);
   return {
     matches: n,
     replied: r,

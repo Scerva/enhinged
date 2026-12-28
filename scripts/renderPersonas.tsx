@@ -11,6 +11,7 @@ import { runMetrics } from '../src/metrics';
 import { buildModel } from '../src/model/buildModel';
 import { loadExport } from '../src/parse/loadExport';
 import { ReportPage } from '../src/report/ReportPage';
+import { voiceOf } from '../src/taglines/voice';
 import { zipFiles } from './makeFixture';
 import { PERSONAS, personaFiles } from './personas';
 
@@ -39,7 +40,7 @@ for (const p of PERSONAS) {
   const m = buildModel(raw);
   const results = runMetrics(m);
   const html = renderToStaticMarkup(
-    <ReportPage report={{ results, tz: m.tz, asOf: m.asOf, firstEvent: m.firstEvent, firstName: m.user.firstName }} onReset={() => {}} />,
+    <ReportPage report={{ results, tz: m.tz, asOf: m.asOf, firstEvent: m.firstEvent, firstName: m.user.firstName, voice: voiceOf(p.gender ?? 'man', p.orientation ?? 'straight') }} onReset={() => {}} />,
   );
   sections.push(`<div class="persona" id="${p.slug}" hidden><p class="sketch">${p.sketch}</p>${html}</div>`);
   console.log(`${p.slug}: ${m.matches.length} matches`);

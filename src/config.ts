@@ -4,7 +4,7 @@ export const MIN_N = 15;
 /** Free daily like allowance. `dailyCap` counts days at or above it. */
 export const CAP = 7;
 
-/** A received message matching this counts as "got her number". The number itself is never stored. */
+/** A message matching this, sent or received, counts as a phone number. The number itself is never stored. */
 export const PHONE_RE = /\d{3}[\s\-.)]*\d{3}[\s\-.]*\d{4}/;
 
 /** Gap that starts a new app session, in minutes. */

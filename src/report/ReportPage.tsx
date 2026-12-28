@@ -4,14 +4,15 @@ import { Funnel } from './Funnel';
 import { Openers } from './Openers';
 import { Readout, Standouts } from './Readout';
 import { Trend } from './Trend';
+import type { Voice } from '../taglines/voice';
 import { ShareCard } from '../share/ShareCard';
 import './report.css';
 
 /** What the page needs from a parsed export. */
-export type Report = { results: Results; tz: string; asOf: Date; firstEvent: Date; firstName: string | null };
+export type Report = { results: Results; tz: string; asOf: Date; firstEvent: Date; firstName: string | null; voice: Voice };
 
 export function ReportPage({ report, onReset }: { report: Report; onReset: () => void }) {
-  const { results: r, tz, asOf, firstEvent, firstName } = report;
+  const { results: r, tz, asOf, firstEvent, firstName, voice } = report;
   return (
     <main className="report">
       <header className="masthead">
@@ -23,12 +24,12 @@ export function ReportPage({ report, onReset }: { report: Report; onReset: () =>
           Load a different export
         </button>
       </header>
-      <Standouts results={r} asOf={asOf} />
+      <Standouts results={r} asOf={asOf} voice={voice} />
       <ShareCard report={report} />
       <Funnel f={r.funnel} />
       <Trend t={r.trend} table={r.periodTable} asOf={asOf} tz={tz} />
       <Openers o={r.openers} />
-      <Readout results={r} asOf={asOf} />
+      <Readout results={r} asOf={asOf} voice={voice} />
     </main>
   );
 }

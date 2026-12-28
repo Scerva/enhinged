@@ -37,6 +37,10 @@ export const trend = bank<TrendResult>({
         'Year one of results: {recentN} numbers.',
         'Something changed this year, and it worked.',
       ],
+      women: [
+        'No numbers swapped the year before. {recentN} this year.',
+        'From zero numbers to {recentN}. They finally worked it out.',
+      ],
     },
     {
       when: (r) => r.rel >= 0.5,
@@ -52,6 +56,10 @@ export const trend = bank<TrendResult>({
         'Up {rel}. Keep whatever changed.',
         'This year is the one to learn from.',
         'From {prior} to {recent}. Night and day.',
+      ],
+      women: [
+        '{recent} of matches ended in a number this year, up from {prior}. Your year.',
+        'Numbers per match are {rel} on last year. You’re picking better or they’re trying harder.',
       ],
     },
     {
@@ -69,6 +77,10 @@ export const trend = bank<TrendResult>({
         'The arrow points up.',
         'A {rel} improvement. Compounding.',
       ],
+      women: [
+        '{recent} of matches got to a number, up from {prior}. Things are improving, slowly.',
+        '{rel} on last year. Your matches are getting a little bolder.',
+      ],
     },
     {
       when: (r) => r.rel > -0.1,
@@ -84,6 +96,10 @@ export const trend = bank<TrendResult>({
         'Same closer, same results.',
         'Neither better nor worse than last year.',
         'The trend line is level.',
+      ],
+      women: [
+        '{prior} last year, {recent} this year. Same you, same crowd.',
+        '{recentN} numbers this year, {priorN} last. The pool hasn’t changed much.',
       ],
     },
     {
@@ -101,6 +117,10 @@ export const trend = bank<TrendResult>({
         'A dip, {rel}. Worth watching.',
         'Last year was a bit better.',
       ],
+      women: [
+        '{recent} of matches got to a number, down from {prior}. It’s not you. The crowd got quieter.',
+        '{rel} on last year. Your matches are slacking a bit.',
+      ],
     },
     {
       when: () => true,
@@ -116,6 +136,10 @@ export const trend = bank<TrendResult>({
         'Down hard. Time for a new profile, or a break.',
         'From {prior} to {recent}. Burnout shows up in data too.',
         '{rel}. The app got harder, or you got tired.',
+      ],
+      women: [
+        '{prior} of matches ended in a number last year, and {recent} did this year. Take the hint and take a break.',
+        '{recentN} numbers this year, {priorN} the year before. You’re allowed to be over it.',
       ],
     },
   ],
@@ -143,6 +167,10 @@ export const dailyCap = bank<DailyCapResult>({
         'Likes don’t last until dinner.',
         'The cap is your daily finish line.',
       ],
+      women: [
+        'You run out of likes on {pct} of days. You’re giving everyone a chance.',
+        '{days} days at the like limit. You’re looking, and you’re not shy about it.',
+      ],
     },
     {
       when: (r) => r.pct >= 0.4,
@@ -160,6 +188,10 @@ export const dailyCap = bank<DailyCapResult>({
         'Hitting {cap} likes is common for you.',
         '{days} capped days.',
         'You burn through likes most weeks.',
+      ],
+      women: [
+        'You use every like on {pct} of days. Some weeks have better options.',
+        '{days} days at the limit. When you’re in the mood, you’re thorough.',
       ],
     },
     {
@@ -179,6 +211,10 @@ export const dailyCap = bank<DailyCapResult>({
         'Some days the likes run out.',
         'Swipe sprees on {days} days.',
       ],
+      women: [
+        '{pct} of days you use up your likes. The rest of the time, nobody qualifies.',
+        'You’ve hit the limit on {days} days. Must have been a good crowd.',
+      ],
     },
     {
       when: () => true,
@@ -196,6 +232,11 @@ export const dailyCap = bank<DailyCapResult>({
         'You swipe like the likes cost something.',
         'Rarely at the cap.',
         'You keep likes in reserve.',
+      ],
+      women: [
+        'You hit the like limit on {pct} of days. Your like is hard to get.',
+        '{under} of days end with likes to spare. You have standards.',
+        'Only {days} days at the limit. Most people don’t get a like from you.',
       ],
     },
   ],
@@ -232,6 +273,10 @@ export const attendance = bank<AttendanceResult>({
         'All showing up, no closing.',
         'Plenty of time in, nothing out yet.',
       ],
+      women: [
+        '{hours} hours in the app this year and not one number swapped. You were owed at least dinner.',
+        '{sessions} times you opened Hinge this year, and nobody was worth your number.',
+      ],
     },
     {
       when: (r) => r.hpn! >= 40,
@@ -249,6 +294,10 @@ export const attendance = bank<AttendanceResult>({
         'A full work week per number.',
         'Time well spent? {hpn} hours per number says no.',
         'Your screen time is the hidden cost: {hpn} hours a number.',
+      ],
+      women: [
+        '{hpn} hours in the app for each number swapped. Your time is worth more than that.',
+        '{hours} hours this year for {numbers} numbers. You could have learned a language.',
       ],
     },
     {
@@ -268,6 +317,10 @@ export const attendance = bank<AttendanceResult>({
         '{hours} hours, {numbers} numbers.',
         'A fair trade of time for numbers.',
       ],
+      women: [
+        '{hpn} hours for each number. You give it your time, not your evenings.',
+        '{hours} hours this year, {numbers} numbers. A fair amount of reading bad prompts.',
+      ],
     },
     {
       when: () => true,
@@ -285,6 +338,10 @@ export const attendance = bank<AttendanceResult>({
         'Efficient: {numbers} numbers in {hours} hours.',
         'You use the app like a tool, not a hobby.',
         'Low screen time, high yield.',
+      ],
+      women: [
+        '{hpn} hours per number. You know what you’re looking for.',
+        '{hours} hours all year for {numbers} numbers. You get in, choose and get out.',
       ],
     },
   ],
@@ -312,6 +369,10 @@ export const spend = bank<SpendResult>({
         'You’ve seen every upsell. None worked.',
         'Steadfastly free.',
       ],
+      women: [
+        'Hinge showed you the paywall {paywall} times. You’ve never needed to pay for attention.',
+        '{paywall} offers to upgrade, $0 spent. You know your worth and theirs.',
+      ],
     },
     {
       when: (r) => r.spend === 0,
@@ -329,6 +390,10 @@ export const spend = bank<SpendResult>({
         'Hinge, on the house.',
         'Nothing spent.',
         'Unpaid, unbothered.',
+      ],
+      women: [
+        '$0 spent. They come to you for free.',
+        'You’ve never paid Hinge a cent. Correct.',
       ],
     },
     {
@@ -348,6 +413,10 @@ export const spend = bank<SpendResult>({
         'You put real money in: {spend}.',
         'Hinge’s favorite customer, maybe.',
       ],
+      women: [
+        '{spend} on Hinge. You could have taken yourself somewhere nice.',
+        '{purchases} purchases, {spend}. For that much, they should come with references.',
+      ],
     },
     {
       when: (r) => r.spend >= 50,
@@ -366,6 +435,10 @@ export const spend = bank<SpendResult>({
         'A few purchases, {spend}.',
         'Some skin in the game.',
       ],
+      women: [
+        '{spend} spent on Hinge. Someone owes you a drink.',
+        'You’ve put {spend} into this. Reasonable, if the dates were.',
+      ],
     },
     {
       when: () => true,
@@ -383,6 +456,10 @@ export const spend = bank<SpendResult>({
         'Hinge got {spend} from you.',
         'Minimal spend.',
         'Mostly free, {spend} aside.',
+      ],
+      women: [
+        '{spend} spent, then you stopped. You saw what it got you.',
+        'You gave Hinge {spend}. That’s a coffee date without the date.',
       ],
     },
   ],
@@ -414,6 +491,10 @@ export const sweeps = bank<SweepsResult>({
         '{topDate}: the day you decided.',
         'A purge of {topCount}, all at once.',
       ],
+      women: [
+        'You unmatched {topCount} people on {topDate}. It was time.',
+        '{topDate}: {topCount} people gone in a day. Whatever they said, you’d heard enough.',
+      ],
     },
     {
       when: (r) => r.days.length >= 3,
@@ -436,6 +517,10 @@ export const sweeps = bank<SweepsResult>({
         'Clean-outs are part of the routine.',
         'Every so often, the whole list goes.',
       ],
+      women: [
+        'You’ve cleared out your matches on {days} separate days. Good housekeeping.',
+        '{days} big clear-outs, the largest {topCount} people. You don’t keep anyone around out of politeness.',
+      ],
     },
     {
       when: () => true,
@@ -457,6 +542,10 @@ export const sweeps = bank<SweepsResult>({
         'A single sweep, {topDate}.',
         'You cleared the decks once.',
         'One big tidy-up.',
+      ],
+      women: [
+        'On {topDate} you let {topCount} people go. No speech required.',
+        '{topCount} unmatched in one day, {topDate}. You were done being nice.',
       ],
     },
   ],

@@ -45,7 +45,8 @@ function buildMatches(rows: Row[]): Match[] {
   for (const [id, list] of byId) {
     list.sort((a, b) => a.t.getTime() - b.t.getTime() || a.order - b.order);
     const msgs: Msg[] = [];
-    let number: Match['number'];
+    let gave: Msg | undefined;
+    let got: Msg | undefined;
     const latenciesH: number[] = [];
     let nSent = 0;
     let nRecv = 0;
@@ -53,16 +54,22 @@ function buildMatches(rows: Row[]): Match[] {
       const i = k + 1;
       if (p.dir === 'received') {
         nRecv++;
-        if (!number && PHONE_RE.test(p.text)) number = { t: p.t, i };
-        msgs.push({ t: p.t, dir: p.dir, text: '', i });
+        const msg: Msg = { t: p.t, dir: p.dir, text: '', i };
+        msgs.push(msg);
+        if (!got && PHONE_RE.test(p.text)) got = msg;
       } else {
         nSent++;
         // Only the opener is ever shown, so only its text is kept, with phone-like strings redacted.
-        msgs.push({ t: p.t, dir: p.dir, text: k === 0 ? redactPhones(p.text) : '', i });
+        const msg: Msg = { t: p.t, dir: p.dir, text: k === 0 ? redactPhones(p.text) : '', i };
+        msgs.push(msg);
+        if (!gave && PHONE_RE.test(p.text)) gave = msg;
         const prev = list[k - 1];
         if (prev && prev.dir === 'received') latenciesH.push((p.t.getTime() - prev.t.getTime()) / HOUR);
       }
     });
+    // A number sent to someone who never wrote back isn't an exchange.
+    if (!nRecv) gave = undefined;
+    const first = gave && got ? (gave.i < got.i ? gave : got) : (gave ?? got);
     const openedBy = msgs[0].dir;
     matches.push({
       id,
@@ -73,7 +80,7 @@ function buildMatches(rows: Row[]): Match[] {
       nRecv,
       openedBy,
       opener: openedBy === 'sent' ? msgs[0].text : undefined,
-      number,
+      number: first && { t: first.t, i: first.i, gave: !!gave, got: !!got },
       latenciesH,
       myLatencyMedianH: median(latenciesH) ?? undefined,
     });

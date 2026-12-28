@@ -1,6 +1,6 @@
 import { bucket, count, median, tooSmall, type RateBucket } from '../lib/stats';
 import type { Model } from '../model/types';
-import { gotNumber } from './util';
+import { hasNumber } from './util';
 
 export type BalanceResult = {
   n: number;
@@ -31,7 +31,7 @@ export function balance(m: Model): BalanceResult | null {
   const buckets = EDGES.map(([label, hi]) => {
     const inB = xs.filter((x) => r(x) > lo && r(x) <= hi);
     lo = hi;
-    return bucket(label, inB.length, count(inB, gotNumber));
+    return bucket(label, inB.length, count(inB, hasNumber));
   });
   return {
     n: xs.length,

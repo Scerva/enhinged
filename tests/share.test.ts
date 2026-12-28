@@ -48,8 +48,10 @@ describe('share card', () => {
         ...(r.travel?.cities ?? []),
         ...(r.openers?.stock.map((s) => s.text) ?? []),
       ].filter((s): s is string => !!s && s.length > 3);
-      const card = JSON.stringify([headlines(r, m.asOf), cardStats(r)]).toLowerCase();
-      for (const s of secrets) expect(card, `${p.slug}: ${s}`).not.toContain(s.toLowerCase());
+      for (const women of [true, false]) {
+        const card = JSON.stringify([headlines(r, m.asOf, { women, match: 'they' }), cardStats(r)]).toLowerCase();
+        for (const s of secrets) expect(card, `${p.slug}: ${s}`).not.toContain(s.toLowerCase());
+      }
     }
   }, 60_000);
 });

@@ -1,6 +1,6 @@
 import { bucket, count, median, tooSmall, type RateBucket } from '../lib/stats';
 import type { Model } from '../model/types';
-import { gotNumber } from './util';
+import { hasNumber } from './util';
 
 export type ReplySpeedResult = {
   n: number;
@@ -30,7 +30,7 @@ export function replySpeed(m: Model): ReplySpeedResult | null {
   const buckets = EDGES.map(([label, hi]) => {
     const inB = xs.filter((x) => x.myLatencyMedianH! > lo && x.myLatencyMedianH! <= hi);
     lo = hi;
-    return bucket(label, inB.length, count(inB, gotNumber));
+    return bucket(label, inB.length, count(inB, hasNumber));
   });
   const fastN = buckets[0].n + buckets[1].n;
   const fast = bucket('within two hours', fastN, buckets[0].hits + buckets[1].hits);

@@ -1,10 +1,11 @@
 import type { Results } from '../metrics';
 import { readout, seedOf } from '../taglines';
+import type { Voice } from '../taglines/voice';
 import { Section } from './parts';
 
 /** Combination lines: only rendered when at least one rule fires. */
-export function Standouts({ results, asOf }: { results: Results; asOf: Date }) {
-  const { combos } = readout(results, seedOf(asOf, results));
+export function Standouts({ results, asOf, voice }: { results: Results; asOf: Date; voice: Voice }) {
+  const { combos } = readout(results, seedOf(asOf, results), voice);
   if (!combos.length) return null;
   return (
     <Section id="standout" title="What stands out">
@@ -18,8 +19,8 @@ export function Standouts({ results, asOf }: { results: Results; asOf: Date }) {
 }
 
 /** One line per metric that has enough data. */
-export function Readout({ results, asOf }: { results: Results; asOf: Date }) {
-  const { rows } = readout(results, seedOf(asOf, results));
+export function Readout({ results, asOf, voice }: { results: Results; asOf: Date; voice: Voice }) {
+  const { rows } = readout(results, seedOf(asOf, results), voice);
   return (
     <Section id="readout" title="Every metric">
       <dl className="readout">

@@ -10,8 +10,8 @@ const FILE = 'enhinged.png';
 
 /** A picture of one headline and the funnel counts, drawn on this device. */
 export function ShareCard({ report }: { report: Report }) {
-  const { results, asOf, firstEvent, tz } = report;
-  const options = useMemo(() => headlines(results, asOf), [results, asOf]);
+  const { results, asOf, firstEvent, tz, voice } = report;
+  const options = useMemo(() => headlines(results, asOf, voice), [results, asOf, voice]);
   const [picked, setPicked] = useState<HeadlineId | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [failed, setFailed] = useState(false);

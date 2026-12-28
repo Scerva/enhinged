@@ -4,6 +4,8 @@ import type { Model } from '../model/types';
 import type { ExportErrorCode } from '../parse/loadExport';
 import type { Stage, WorkerOut } from './analyze';
 import { ReportPage } from '../report/ReportPage';
+import type { Voice } from '../taglines/voice';
+import { AboutYou } from './AboutYou';
 import { errorCopy } from './errors';
 import { NumberField } from './NumberField';
 import { loadSample, SAMPLE } from './sample';
@@ -16,6 +18,8 @@ type State =
 
 export function App() {
   const [state, setState] = useState<State>({ kind: 'idle' });
+  /** Asked again for every export: the next one may be someone else's. */
+  const [voice, setVoice] = useState<Voice | null>(null);
   const worker = useRef<Worker | null>(null);
 
   const stop = useCallback(() => {
@@ -52,13 +56,14 @@ export function App() {
   const reset = useCallback(() => {
     stop();
     setState({ kind: 'idle' });
+    setVoice(null);
   }, [stop]);
 
-  if (state.kind === 'done') {
+  if (state.kind === 'done' && voice) {
     const { model, results } = state;
     return (
       <ReportPage
-        report={{ results, tz: model.tz, asOf: model.asOf, firstEvent: model.firstEvent, firstName: model.user.firstName }}
+        report={{ results, tz: model.tz, asOf: model.asOf, firstEvent: model.firstEvent, firstName: model.user.firstName, voice }}
         onReset={reset}
       />
     );
@@ -67,7 +72,8 @@ export function App() {
   return (
     <main className="shell">
       {state.kind === 'idle' && <Picker onFile={start} />}
-      {state.kind === 'loading' && <Loading {...state} onCancel={reset} />}
+      {(state.kind === 'loading' || state.kind === 'done') && !voice && <AboutYou onDone={setVoice} onCancel={reset} />}
+      {state.kind === 'loading' && voice && <Loading {...state} onCancel={reset} />}
       {state.kind === 'error' && <ErrorScreen {...state} onRetry={reset} />}
     </main>
   );

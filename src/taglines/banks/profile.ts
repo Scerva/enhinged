@@ -36,6 +36,10 @@ export const travel = bank<TravelResult>({
         'Long-distance prospects are a feature of your history.',
         'Your profile travels more than most people do.',
       ],
+      women: [
+        '{n} cities besides {home}. You’ve seen the local options in all of them.',
+        'You’ve swiped in {cities}. It’s good to know what’s out there.',
+      ],
     },
     {
       when: (r) => r.n >= 2,
@@ -58,6 +62,10 @@ export const travel = bank<TravelResult>({
         'You check the deck wherever you land.',
         'Trips double as scouting.',
       ],
+      women: [
+        'You’ve checked who’s around in {cities}. Research.',
+        '{home} is home, but you gave {cities} a fair look.',
+      ],
     },
     {
       when: () => true,
@@ -79,6 +87,10 @@ export const travel = bank<TravelResult>({
         '{first}, once.',
         'Home is {home}; {first} was a cameo.',
         'A brief {first} chapter.',
+      ],
+      women: [
+        'You had a look around {first}. Then you went home to {home}.',
+        'One trip on record, {first}. You packed the app.',
       ],
     },
   ],
@@ -113,6 +125,10 @@ export const archive = bank<ArchiveResult>({
         '“{answer}” is load-bearing.',
         'You’ve tried many prompts, but “{answer}” always survives.',
       ],
+      women: [
+        'You’ve written “{answer}” {answerCount} times. It works, or you’re loyal.',
+        '“{answer}” has made {answerCount} appearances. Anyone paying attention should ask about it.',
+      ],
     },
     {
       when: (r) => r.recurringNames.length > 0,
@@ -121,7 +137,7 @@ export const archive = bank<ArchiveResult>({
         'You mention {name} a lot: {nameCount} times.',
         '{name}, {nameCount} times across your profile history.',
         'Every version of your profile mentions {name}.',
-        'If she reads your profile, she learns about {name}.',
+        'If [he] [reads|read] your profile, [he] [learns|learn] about {name}.',
         '{name} is a recurring character.',
         '{nameCount} mentions of {name}.',
         'Your profile’s favorite word: {name}.',
@@ -130,6 +146,10 @@ export const archive = bank<ArchiveResult>({
         'The common thread: {name}.',
         '{name}, again.',
         'A profile with a theme: {name}.',
+      ],
+      women: [
+        '{name} comes up {nameCount} times in your answers. [He] had better like {name}.',
+        'You mention {name} {nameCount} times. That’s your test for whether [he] read the profile.',
       ],
     },
     {
@@ -149,6 +169,10 @@ export const archive = bank<ArchiveResult>({
         '{media} photos and {prompts} answers over time.',
         'A lot of versions of you.',
       ],
+      women: [
+        '{prompts} answers written over time. You put in the work before anyone said hi.',
+        'You’ve rewritten yourself {prompts} times. The first few were probably fine too.',
+      ],
     },
     {
       when: () => true,
@@ -166,6 +190,10 @@ export const archive = bank<ArchiveResult>({
         'Set and forget: {prompts} answers.',
         '{prompts} answers, {media} photos.',
         'A small paper trail.',
+      ],
+      women: [
+        '{prompts} answers and {media} photos. You said what you needed to.',
+        '{prompts} answers, not much editing. You got it right and moved on.',
       ],
     },
   ],
@@ -196,9 +224,13 @@ export const starters = bank<StartersResult>({
         'Lots of hooks. {first} leads.',
         'Easy to start a chat with: {n} topics.',
         '{topics}: all openers waiting to happen.',
-        'Your profile hands her {n} ways in.',
+        'Your profile hands [him] {n} ways in.',
         'Hinge has {n} talking points ready.',
-        'She has no excuse for “hey”.',
+        '[He] [has|have] no excuse for “hey”.',
+      ],
+      women: [
+        'Hinge gives people {n} things to ask you about, like {topics}. They still send “hey”.',
+        '{n} ways to start a chat with you, starting with {first}. Nobody has an excuse.',
       ],
     },
     {
@@ -210,7 +242,7 @@ export const starters = bank<StartersResult>({
         '{n} topics for openers.',
         'Hinge points people to {first}.',
         'Your profile gives {n} starter topics.',
-        'Hinge’s first suggestion for her: {first}.',
+        'Hinge’s first suggestion for [him]: {first}.',
         'Two or three handles: {topics}.',
         'Hinge has a few ideas for opening on you.',
         'A few conversation starters: {topics}.',
@@ -222,6 +254,10 @@ export const starters = bank<StartersResult>({
         '{second} is the backup opener.',
         'Enough hooks to get started.',
       ],
+      women: [
+        'Hinge tells people to ask you about {topics}. Now you know who took the hint.',
+        'If someone opens with {first}, Hinge helped.',
+      ],
     },
     {
       when: () => true,
@@ -231,7 +267,7 @@ export const starters = bank<StartersResult>({
         'Your profile has one obvious hook, {first}.',
         'Only {first} stood out to Hinge.',
         'Hinge suggests asking about {first}, and nothing else.',
-        'A single hook. More prompts would give her more to say.',
+        'A single hook. More prompts would give [him] more to say.',
         'One topic: {first}.',
         'Thin on hooks. {first}.',
         '{first} is all Hinge could find.',
@@ -241,8 +277,12 @@ export const starters = bank<StartersResult>({
         'One way in: {first}.',
         'One hook in the whole profile: {first}.',
         'Add prompts to give Hinge more than {first}.',
-        'If she doesn’t care about {first}, there’s nothing else.',
+        'If [he] [doesn’t|don’t] care about {first}, there’s nothing else.',
         'A thin profile for openers: just {first}.',
+      ],
+      women: [
+        'Hinge has one suggestion for people messaging you: {first}. Expect to hear about it a lot.',
+        '{first} is the only opener Hinge offers. One more prompt and you’d get more variety.',
       ],
     },
   ],
@@ -260,19 +300,23 @@ export const staleIntention = bank<StaleIntentionResult>({
         '“{text}” has an expiry date, and it’s visible to everyone.',
         'Still “{text}”? Update it.',
         '“{text}” reads like a note from a past trip.',
-        'Your profile says “{text}”. She’s checking the calendar.',
+        'Your profile says “{text}”. [He][’s|’re] checking the calendar.',
         '“{text}”: an old date on a live profile.',
         'That date in “{text}” makes the profile look abandoned.',
         'Time-stamped intentions age badly. “{text}”.',
         '“{text}”, still. The date gives it away.',
         'Your intention has a deadline in it: “{text}”.',
         'Remove the date from “{text}”.',
-        '“{text}” tells her the profile is stale.',
+        '“{text}” tells [him] the profile is stale.',
         'A dated line, “{text}”, on a current profile.',
         '“{text}”: a calendar in your profile.',
         'The date in “{text}” is doing you no favors.',
         'Delete the date and “{text}” still works.',
         'Dates in profiles go stale fast. “{text}”.',
+      ],
+      women: [
+        'Your profile still says “{text}”. That date has likely come and gone, and so have your plans.',
+        '“{text}” has a date in it. Change it before someone asks how it went.',
       ],
     },
     {
@@ -280,7 +324,7 @@ export const staleIntention = bank<StaleIntentionResult>({
       lines: [
         'Your profile says “{text}”. Are you still visiting?',
         '“{text}” makes you sound temporary.',
-        'Still “{text}”? She may assume you’ve left.',
+        'Still “{text}”? [He] may assume you’ve left.',
         '“{text}” is a reason to skip you if you live there now.',
         'Visitor status: “{text}”.',
         '“{text}” reads like a short trip. Is it?',
@@ -295,6 +339,10 @@ export const staleIntention = bank<StaleIntentionResult>({
         'A permanent visitor: “{text}”.',
         '“{text}”, months later.',
         '“{text}” undersells how long you’ve been around.',
+      ],
+      women: [
+        '“{text}” attracts people who want something short. If that’s not you anymore, change it.',
+        'Your profile says “{text}”. Update it or keep fielding offers to show you around.',
       ],
     },
     {
@@ -317,6 +365,10 @@ export const staleIntention = bank<StaleIntentionResult>({
         'Your intention has a timer: “{text}”.',
         '“{text}”: written for then, read now.',
         'Give “{text}” a quick reread.',
+      ],
+      women: [
+        '“{text}” sounds like a plan with an end date. Is it still yours?',
+        'You wrote “{text}” a while ago. Make sure it still filters for what you want.',
       ],
     },
   ],
@@ -344,6 +396,10 @@ export const staleProfile = bank<StaleProfileResult>({
         'Over a year of the same three answers.',
         'Your profile is older than some of your matches’ accounts.',
       ],
+      women: [
+        'Your last edit was {last}. You’ve changed since then, even if the profile hasn’t.',
+        '{days} days since you touched your profile. You have better photos by now.',
+      ],
     },
     {
       when: (r) => r.days >= 180,
@@ -361,6 +417,10 @@ export const staleProfile = bank<StaleProfileResult>({
         'Last touched {last}.',
         'Due for an edit.',
         'Same profile since {last}.',
+      ],
+      women: [
+        '{months} months on the same answers. You’ve had new opinions since then.',
+        'Last edited {last}. Somewhere in your camera roll is an upgrade.',
       ],
     },
     {
@@ -380,6 +440,10 @@ export const staleProfile = bank<StaleProfileResult>({
         '{days} days since your last edit.',
         'A profile that’s settled in.',
       ],
+      women: [
+        '{days} days since your last edit. It still sounds like you.',
+        'You last changed something on {last}. No rush.',
+      ],
     },
     {
       when: () => true,
@@ -397,6 +461,10 @@ export const staleProfile = bank<StaleProfileResult>({
         'You’ve been tinkering recently.',
         'Recent update: {days} days.',
         'The latest version is brand new.',
+      ],
+      women: [
+        'Edited {days} days ago. This is the current you.',
+        'Your profile is up to date as of {last}. Now they need to read it.',
       ],
     },
   ],
@@ -431,12 +499,16 @@ export const diction = bank<DictionResult>({
         'Your profile has a typo and a verbal tic.',
         '“{fix}”, not “{typo}”. Also, less “{filler}”.',
         'Two quick edits: “{typo}” and “{filler}”.',
-        'She will notice “{typo}”. She will notice “{filler}”.',
+        '[He] will notice “{typo}”. [He] will notice “{filler}”.',
         '{kinds} small writing issues, including “{typo}”.',
         'Fix “{typo}”, drop “{filler}”.',
         'Proofread: “{typo}” is “{fix}”.',
         'A typo and a filler word walk into a profile.',
         '“{typo}” and “{filler}”, both on record.',
+      ],
+      women: [
+        '“{typo}” should be “{fix}”, and “{filler}” can go. You’d notice both on someone else’s profile.',
+        'You wrote “{typo}” and leaned on “{filler}”. Two edits and it’s spotless.',
       ],
     },
     {
@@ -450,11 +522,15 @@ export const diction = bank<DictionResult>({
         'A small fix: “{typo}” → “{fix}”.',
         '“{typo}” has survived {typoCount} edits.',
         'Spellcheck would catch “{typo}”.',
-        'One typo she’ll notice: “{typo}”.',
+        'One typo [he]’ll notice: “{typo}”.',
         'Swap “{typo}” for “{fix}”.',
         '“{typo}” is costing you a little credibility.',
         'Typo on file: “{typo}”.',
         'Fix “{typo}” and the profile is clean.',
+      ],
+      women: [
+        '“{typo}” should be “{fix}”. You’ve judged people for less.',
+        'It’s “{fix}”. Fix it before someone uses it as an opener.',
       ],
     },
     {
@@ -474,6 +550,10 @@ export const diction = bank<DictionResult>({
         'Every “or whatever” makes the answer sound like a guess.',
         '“or whatever” is your tic.',
       ],
+      women: [
+        'You ended {fillerCount} answers with some “or whatever”. You do care. Say so.',
+        '“or whatever” shows up {fillerCount} times. You’re allowed to want things.',
+      ],
     },
     {
       when: () => true,
@@ -491,6 +571,10 @@ export const diction = bank<DictionResult>({
         'Profile filler: “{filler}”.',
         'Every “{filler}” is a word you could spend on yourself.',
         '“{filler}” x{fillerCount}.',
+      ],
+      women: [
+        'You wrote “{filler}” {fillerCount} times. Your answers don’t need softening.',
+        'Take out “{filler}” and say it like you mean it.',
       ],
     },
   ],
